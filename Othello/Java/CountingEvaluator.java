@@ -5,6 +5,7 @@
  */
 public class CountingEvaluator implements OthelloEvaluator {
 
+	//Starting heuristic
 	public int evaluate(OthelloPosition pos) {
 		OthelloPosition position = (OthelloPosition) pos;
 		int blackSquares = 0;

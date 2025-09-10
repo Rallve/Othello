@@ -17,12 +17,13 @@ public class AlphaBeta implements OthelloAlgorithm {
 	}
 
 	public AlphaBeta(OthelloEvaluator eval) {
-		evaluator = eval;
+		evaluator = eval;		
 		searchDepth = DefaultDepth;
 	}
 
 	public AlphaBeta(OthelloEvaluator eval, int depth) {
 		evaluator = eval;
+		//Här sätts searchdepth, vi ska ändra detta till IDS
 		searchDepth = depth;
 	}
 
@@ -36,5 +37,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 
 	public OthelloAction evaluate(OthelloPosition pos) {
 		// TODO: implement the alpha-beta algorithm
+
+		return new OthelloAction("(2,3)");
 	}
 }
