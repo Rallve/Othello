@@ -329,6 +329,8 @@ public class OthelloPosition {
          * TODO: write the code for this method and whatever helper functions it needs.
          */
 
+         //Testing new branch
+
 
         OthelloPosition clonedPosition = this.clone();
 
