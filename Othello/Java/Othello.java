@@ -62,8 +62,9 @@ public class Othello {
         // Evaluate the position
         move = algorithm.evaluate(pos);
 
-        OthelloAction testMove = new OthelloAction("(7,5)");
-        OthelloAction testMove1 = new OthelloAction(7, 6);
+        OthelloAction testMove = new OthelloAction("(3,5)");
+        OthelloAction testMove1 = new OthelloAction(3, 4);
+        OthelloAction testMove2 = new OthelloAction(2, 5);
 
         try {
             pos = pos.makeMove(move);
@@ -76,6 +77,10 @@ public class Othello {
 
             pos = pos.makeMove(testMove1);
             testMove1.print();
+            pos.illustrate();
+
+            pos = pos.makeMove(testMove2);
+            testMove2.print();
             pos.illustrate();
         } catch (Exception e) {
             e.printStackTrace();

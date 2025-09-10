@@ -47,12 +47,12 @@ public class OthelloAction {
             pass = true;
         } else {
             row = Character.getNumericValue(s.charAt(1));
-            System.out.println("char at 1: " + s.charAt(1));
+            //System.out.println("char at 1: " + s.charAt(1));
             column = Character.getNumericValue(s.charAt(3));
-            System.out.println("char at 3: " + s.charAt(3));
+            //System.out.println("char at 3: " + s.charAt(3));
             value = 0;
             
-            System.out.println("row: " + row + " column: " + column);
+            //System.out.println("row: " + row + " column: " + column);
         }
     }
 
