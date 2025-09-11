@@ -60,27 +60,42 @@ public class Othello {
         // Set the depth that AlbphaBeta will search to.
         algorithm.setSearchDepth(7);
         // Evaluate the position
-        move = algorithm.evaluate(pos);
+        //move = algorithm.evaluate(pos);
 
         OthelloAction testMove = new OthelloAction("(3,5)");
         OthelloAction testMove1 = new OthelloAction(3, 4);
-        OthelloAction testMove2 = new OthelloAction(2, 5);
+        OthelloAction testMove2 = new OthelloAction(2, 4);
+        OthelloAction testMove3 = new OthelloAction(6, 5);
+        OthelloAction testMove4 = new OthelloAction(7, 6);
+        OthelloAction testMove5 = new OthelloAction(6, 6);
 
-        try {
-            pos = pos.makeMove(move);
-            move.print();
-            pos.illustrate();
+        try {            
+            /* move.print();
+            pos = pos.makeMove(move);            
+            pos.illustrate(); */
 
-            pos = pos.makeMove(testMove);
             testMove.print();
+            pos = pos.makeMove(testMove);
             pos.illustrate();
 
-            pos = pos.makeMove(testMove1);
             testMove1.print();
+            pos = pos.makeMove(testMove1);
             pos.illustrate();
 
-            pos = pos.makeMove(testMove2);
             testMove2.print();
+            pos = pos.makeMove(testMove2);
+            pos.illustrate();
+
+            testMove3.print();
+            pos = pos.makeMove(testMove3);
+            pos.illustrate();
+
+            testMove4.print();
+            pos = pos.makeMove(testMove4);
+            pos.illustrate();
+
+            testMove5.print();
+            pos = pos.makeMove(testMove5);  
             pos.illustrate();
         } catch (Exception e) {
             e.printStackTrace();

@@ -72,6 +72,8 @@ public class OthelloPosition {
                 int column = ((i - 1) % 8) + 1;
                 int row = (i - 1) / 8 + 1;
                 board[row][column] = c;
+                board[4][3] = 'W';
+                board[3][3] = 'B';
             }
         }
 
@@ -83,7 +85,7 @@ public class OthelloPosition {
      */
     public void initialize() {
         board[BOARD_SIZE / 2][BOARD_SIZE / 2] = board[BOARD_SIZE / 2 + 1][BOARD_SIZE / 2 + 1] = 'W';
-        board[BOARD_SIZE / 2][BOARD_SIZE / 2 + 1] = board[BOARD_SIZE / 2 + 1][BOARD_SIZE / 2] = 'B';
+        board[BOARD_SIZE / 2][BOARD_SIZE / 2 + 1] = board[BOARD_SIZE / 2 + 1][BOARD_SIZE / 2] = 'B';        
         maxPlayer = true;
     }
 
@@ -114,7 +116,7 @@ public class OthelloPosition {
     }
 
     /**
-     * Check if it is possible to do a move from this position
+     * Check if it is possible to do a move from this position (aka able to flip tiles)
      */
     private boolean isMove(int row, int column) {
         if (checkNorth(row, column)) {
@@ -413,8 +415,15 @@ public class OthelloPosition {
             player = 'B';
         }
 
+
+        if(maxPlayer) {
+            System.out.println("White's move");
+        } else {
+            System.out.println("Black's move");
+        }
         // Putting the move on the board
         if(isCandidate(row, column) && isMove(row, column)) {
+            // If isMove is true here we have to flip the tiles
             System.out.println("Making a move...");
             clonedPosition.board[row][column] = player;
         } else {
