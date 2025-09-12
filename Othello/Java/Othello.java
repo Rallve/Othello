@@ -1,4 +1,6 @@
 
+import java.util.Scanner;
+
 public class Othello {
 
     /**
@@ -62,17 +64,31 @@ public class Othello {
         // Evaluate the position
         //move = algorithm.evaluate(pos);
 
-        OthelloAction testMove = new OthelloAction("(3,5)");
-        OthelloAction testMove1 = new OthelloAction(3, 4);
-        OthelloAction testMove2 = new OthelloAction(2, 4);
-        OthelloAction testMove3 = new OthelloAction(6, 5);
-        OthelloAction testMove4 = new OthelloAction(7, 6);
-        OthelloAction testMove5 = new OthelloAction(6, 6);
+        while (true) {
+            System.out.println((pos.maxPlayer ? "White" : "Black") + " move:");
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("Enter your move: ");
+            String userInput = scanner.nextLine();
+            move = new OthelloAction(userInput);
 
-        try {            
-            /* move.print();
-            pos = pos.makeMove(move);            
-            pos.illustrate(); */
+            try {
+                move.print();
+                pos = pos.makeMove(move);
+                pos.illustrate();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        /*  OthelloAction testMove = new OthelloAction("(2,5)");
+        OthelloAction testMove1 = new OthelloAction(3, 6);
+        OthelloAction testMove2 = new OthelloAction(4, 6);
+        OthelloAction testMove3 = new OthelloAction(3, 4);
+        OthelloAction testMove4 = new OthelloAction(7, 6);
+        OthelloAction testMove5 = new OthelloAction(6, 6); */
+
+ /* try {            
+            
 
             testMove.print();
             pos = pos.makeMove(testMove);
@@ -81,26 +97,28 @@ public class Othello {
             testMove1.print();
             pos = pos.makeMove(testMove1);
             pos.illustrate();
-
+            
             testMove2.print();
             pos = pos.makeMove(testMove2);
             pos.illustrate();
 
+            
             testMove3.print();
             pos = pos.makeMove(testMove3);
             pos.illustrate();
 
+            
             testMove4.print();
             pos = pos.makeMove(testMove4);
             pos.illustrate();
 
             testMove5.print();
             pos = pos.makeMove(testMove5);  
-            pos.illustrate();
+            pos.illustrate(); 
         } catch (Exception e) {
             e.printStackTrace();
-        }
-
+        } 
+         */
         // Send the chosen move to stdout (print it)
     }
 }

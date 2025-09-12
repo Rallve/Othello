@@ -32,6 +32,9 @@ public class OthelloPosition {
      */
     protected char[][] board;
 
+    private int nrToFlip = 0;
+    //private List<String> directions = new ArrayList<String>();
+
     /**
      * Creates a new position and sets all squares to empty.
      */
@@ -72,8 +75,9 @@ public class OthelloPosition {
                 int column = ((i - 1) % 8) + 1;
                 int row = (i - 1) / 8 + 1;
                 board[row][column] = c;
-                board[4][3] = 'W';
-                board[3][3] = 'B';
+                /* board[4][3] = 'W';
+                board[3][3] = 'B'; */
+                board[3][5] = 'B';
             }
         }
 
@@ -85,7 +89,7 @@ public class OthelloPosition {
      */
     public void initialize() {
         board[BOARD_SIZE / 2][BOARD_SIZE / 2] = board[BOARD_SIZE / 2 + 1][BOARD_SIZE / 2 + 1] = 'W';
-        board[BOARD_SIZE / 2][BOARD_SIZE / 2 + 1] = board[BOARD_SIZE / 2 + 1][BOARD_SIZE / 2] = 'B';        
+        board[BOARD_SIZE / 2][BOARD_SIZE / 2 + 1] = board[BOARD_SIZE / 2 + 1][BOARD_SIZE / 2] = 'B';
         maxPlayer = true;
     }
 
@@ -116,31 +120,40 @@ public class OthelloPosition {
     }
 
     /**
-     * Check if it is possible to do a move from this position (aka able to flip tiles)
+     * Check if it is possible to do a move from this position (aka able to flip
+     * tiles)
      */
     private boolean isMove(int row, int column) {
         if (checkNorth(row, column)) {
+            //directions.add("N");
             return true;
         }
         if (checkNorthEast(row, column)) {
+            //directions.add("NE");
             return true;
         }
         if (checkEast(row, column)) {
+            //directions.add("E");
             return true;
         }
         if (checkSouthEast(row, column)) {
+            //directions.add("SE");
             return true;
         }
         if (checkSouth(row, column)) {
+            //  directions.add("S");
             return true;
         }
         if (checkSouthWest(row, column)) {
+            //directions.add("SW");
             return true;
         }
         if (checkWest(row, column)) {
+            //directions.add("W");
             return true;
         }
         if (checkNorthWest(row, column)) {
+            //directions.add("NW");
             return true;
         }
 
@@ -155,6 +168,7 @@ public class OthelloPosition {
             return false;
         }
         for (int i = row - 2; i > 0; i--) {
+            nrToFlip++;
             if (isFree(i, column)) {
                 return false;
             }
@@ -173,6 +187,7 @@ public class OthelloPosition {
             return false;
         }
         for (int i = column + 2; i <= BOARD_SIZE; i++) {
+            nrToFlip++;
             if (isFree(row, i)) {
                 return false;
             }
@@ -191,6 +206,7 @@ public class OthelloPosition {
             return false;
         }
         for (int i = row + 2; i <= BOARD_SIZE; i++) {
+            nrToFlip++;
             if (isFree(i, column)) {
                 return false;
             }
@@ -209,6 +225,7 @@ public class OthelloPosition {
             return false;
         }
         for (int i = column - 2; i > 0; i--) {
+            nrToFlip++;
             if (isFree(row, i)) {
                 return false;
             }
@@ -227,6 +244,7 @@ public class OthelloPosition {
             return false;
         }
         for (int i = 2; row - i > 0 && column + i <= BOARD_SIZE; i++) {
+            nrToFlip++;
             if (isFree(row - i, column + i)) {
                 return false;
             }
@@ -245,6 +263,7 @@ public class OthelloPosition {
             return false;
         }
         for (int i = 2; row + i <= BOARD_SIZE && column + i <= BOARD_SIZE; i++) {
+            nrToFlip++;
             if (isFree(row + i, column + i)) {
                 return false;
             }
@@ -263,6 +282,7 @@ public class OthelloPosition {
             return false;
         }
         for (int i = 2; row + i <= BOARD_SIZE && column - i > 0; i++) {
+            nrToFlip++;
             if (isFree(row + i, column - i)) {
                 return false;
             }
@@ -281,6 +301,7 @@ public class OthelloPosition {
             return false;
         }
         for (int i = 2; row - i > 0 && column - i > 0; i++) {
+            nrToFlip++;
             if (isFree(row - i, column - i)) {
                 return false;
             }
@@ -391,12 +412,19 @@ public class OthelloPosition {
      * move next.
      */
     public OthelloPosition makeMove(OthelloAction action) throws IllegalMoveException {
-
         /*
          * TODO: write the code for this method and whatever helper functions it needs.
          */
+
         //Testing new branch
         OthelloPosition clonedPosition = this.clone();
+
+        // Get all possible moves for the player and print them
+        LinkedList<OthelloAction> list = clonedPosition.getMoves();
+        System.out.println("Possible moves were:");
+        for (OthelloAction othelloAction : list) {
+            System.out.println("Possible move: " + othelloAction.row + ", " + othelloAction.column);
+        }
 
         // Passing move
         if (action.pass || getMoves().isEmpty()) {
@@ -415,38 +443,143 @@ public class OthelloPosition {
             player = 'B';
         }
 
-
-        if(maxPlayer) {
+        if (maxPlayer) {
             System.out.println("White's move");
         } else {
             System.out.println("Black's move");
         }
+
+        nrToFlip = 0;
+        //directions.clear();
+
         // Putting the move on the board
-        if(isCandidate(row, column) && isMove(row, column)) {
+        if (isCandidate(row, column) && isMove(row, column)) {
             // If isMove is true here we have to flip the tiles
             System.out.println("Making a move...");
             clonedPosition.board[row][column] = player;
+            System.out.println("will flip " + nrToFlip + " tiles. Might not work");
+            List<String> directions = computeDirections(row, column);
+            System.out.println("Directions to flip should be: " + directions);
+            clonedPosition.checkDirectionsToFlip(row, column, directions);
         } else {
             System.out.println("No move");
         }
 
-        
-
-        /* // Check all directions and flip opponent pieces if needed 
-        if (clonedPosition.checkNorth(row, column)) {
-            for (int i = row - 1; i > 0; i--) {
-                if (clonedPosition.isOwnSquare(i, column)) {
-                    break;
-                }
-                clonedPosition.board[i][column] = player;
-            }
-        } */
-
-        
         // Change what player has the move
         clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
 
         return clonedPosition;
+    }
+
+    /**
+     * Computes the directions in which the tiles are to be flipped and saves them in a list
+     * @param row
+     * @param col
+     * @return list of directions (N, NE, E, SE, S, SW, W, NW)
+     */
+    private List<String> computeDirections(int row, int col) {
+        List<String> directions = new ArrayList<>();
+        if (checkNorth(row, col)) {
+            directions.add("N");
+        }
+        if (checkNorthEast(row, col)) {
+            directions.add("NE");
+        }
+        if (checkEast(row, col)) {
+            directions.add("E");
+        }
+        if (checkSouthEast(row, col)) {
+            directions.add("SE");
+        }
+        if (checkSouth(row, col)) {
+            directions.add("S");
+        }
+        if (checkSouthWest(row, col)) {
+            directions.add("SW");
+        }
+        if (checkWest(row, col)) {
+            directions.add("W");
+        }
+        if (checkNorthWest(row, col)) {
+            directions.add("NW");
+        }
+        return directions;
+    }
+
+    /**
+     * Checks in what direction the tiles are to be flipped and calls the flipmethod. Uses -1 for left and up, 0 for no change, and 1 for right and down.
+     * @param row
+     * @param col
+     * @param directions
+     */
+    private void checkDirectionsToFlip(int row, int col, List<String> directions) {
+        for (String dir : directions) {
+            System.out.println("Direction to flip: " + dir);
+            switch (dir) {
+                case "N":
+                    flipDirection(row, col, -1, 0);
+                    System.out.println("Flipping north");
+                    break;
+                case "NE":
+                    flipDirection(row, col, -1, 1);
+                    System.out.println("Flipping northeast");
+                    break;
+                case "E":
+                    flipDirection(row, col, 0, 1);
+                    System.out.println("Flipping east");
+                    break;
+                case "SE":
+                    flipDirection(row, col, 1, 1);
+                    System.out.println("Flipping southeast");
+                    break;
+                case "S":
+                    flipDirection(row, col, 1, 0);
+                    System.out.println("Flipping south");
+                    break;
+                case "SW":
+                    flipDirection(row, col, 1, -1);
+                    System.out.println("Flipping southwest");
+                    break;
+                case "W":
+                    flipDirection(row, col, 0, -1);
+                    System.out.println("Flipping west");
+                    break;
+                case "NW":
+                    flipDirection(row, col, -1, -1);
+                    System.out.println("Flipping northwest");
+                    break;
+            }
+        }
+    }
+
+    /**
+     * Flips the opponent tiles until reaching the player's own tile
+     *
+     * @param row
+     * @param col
+     * @param dRow
+     * @param dCol
+     */
+    private void flipDirection(int row, int col, int dRow, int dCol) {
+        char player;
+        char opponent;
+
+        if (maxPlayer) {
+            player = 'W';
+            opponent = 'B';
+        } else {
+            player = 'B';
+            opponent = 'W';
+        }
+
+        int r = row + dRow;
+        int c = col + dCol;
+
+        while (board[r][c] == opponent) {
+            board[r][c] = player;  // Flip the tiles to current player
+            r = r + dRow;          // Move in the specified direction until we reach our own tile
+            c = c + dCol;
+        }
     }
 
     /**
