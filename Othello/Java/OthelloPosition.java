@@ -328,6 +328,36 @@ public class OthelloPosition {
         /*
          * TODO: write the code for this method and whatever helper functions it needs.
          */
+
+
+        OthelloPosition clonedPosition = this.clone();
+
+        int row = action.row;
+        int column = action.column;
+
+        char player;
+        if(clonedPosition.maxPlayer) {
+            player = 'W';
+        } else {
+            player = 'B';
+        }
+
+        clonedPosition.board[row][column] = player;
+
+        /* // Check all directions and flip opponent pieces if needed 
+        if (clonedPosition.checkNorth(row, column)) {
+            for (int i = row - 1; i > 0; i--) {
+                if (clonedPosition.isOwnSquare(i, column)) {
+                    break;
+                }
+                clonedPosition.board[i][column] = player;
+            }
+        } */
+         
+        // Change what player has the move
+        clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
+
+        return clonedPosition;
     }
 
     /**
