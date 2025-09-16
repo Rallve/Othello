@@ -441,6 +441,8 @@ public class OthelloPosition {
             clonedPosition.board[row][column] = player;
             List<String> directions = computeDirections(row, column);
             clonedPosition.checkDirectionsToFlip(row, column, directions);
+        } else {
+            throw new IllegalMoveException(action);
         }
 
         // Change what player has the move
