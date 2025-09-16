@@ -462,7 +462,8 @@ public class OthelloPosition {
             System.out.println("Directions to flip should be: " + directions);
             clonedPosition.checkDirectionsToFlip(row, column, directions);
         } else {
-            System.out.println("No move");
+            throw new IllegalMoveException(action);
+            //System.out.println("No move");
         }
 
         // Change what player has the move

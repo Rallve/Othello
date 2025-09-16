@@ -1,5 +1,4 @@
 
-import java.util.Scanner;
 
 public class Othello {
 
@@ -62,8 +61,11 @@ public class Othello {
         // Set the depth that AlbphaBeta will search to.
         algorithm.setSearchDepth(7);
         // Evaluate the position
-        //move = algorithm.evaluate(pos);
+        move = algorithm.evaluate(pos);
+        move.print();
+        pos.illustrate();
 
+        /* 
         while (true) {
             System.out.println((pos.maxPlayer ? "White" : "Black") + " move:");
             Scanner scanner = new Scanner(System.in);
@@ -79,7 +81,7 @@ public class Othello {
                 e.printStackTrace();
             }
         }
-
+ */
         /*  OthelloAction testMove = new OthelloAction("(2,5)");
         OthelloAction testMove1 = new OthelloAction(3, 6);
         OthelloAction testMove2 = new OthelloAction(4, 6);
