@@ -77,7 +77,7 @@ public class OthelloPosition {
                 board[row][column] = c;
                 /* board[4][3] = 'W';
                 board[3][3] = 'B'; */
-                board[3][5] = 'B';
+                //board[3][5] = 'B';
             }
         }
 
