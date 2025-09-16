@@ -1,3 +1,4 @@
+import java.util.Scanner;
 
 public class Othello{
 /** 
@@ -35,7 +36,7 @@ public class Othello{
 	}
 	//System.out.println(posString);
 	pos = new OthelloPosition(posString);
-	//pos.illustrate(); //Only for debugging. The test script has it's own print method
+	pos.illustrate(); //Only for debugging. The test script has its own print method
 	
 	// Which evaluator (heuristics) should be used
 	algorithm = new AlphaBeta(new CountingEvaluator());
@@ -45,8 +46,28 @@ public class Othello{
 	// Set the depth that AlbphaBeta will search to.
 	algorithm.setSearchDepth(7);
 	// Evaluate the position
-	move = algorithm.evaluate(pos);
+	//move = algorithm.evaluate(pos);
 	// Send the chosen move to stdout (print it)
-	move.print();
+	//move.print();
+
+		Scanner scanner = new Scanner(System.in);
+		while (true) {
+			System.out.println((pos.toMove() ? "White" : "Black") + " move:");
+			if (pos.toMove()) {
+				move = algorithm.evaluate(pos);
+			} else {
+				System.out.println("Enter your move: ");
+				String userInput = scanner.nextLine();
+				move = new OthelloAction(userInput);
+			}
+
+			try {
+				move.print();
+				pos = pos.makeMove(move);
+				pos.illustrate();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
     }
 }
