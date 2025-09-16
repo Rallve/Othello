@@ -419,17 +419,9 @@ public class OthelloPosition {
         //Testing new branch
         OthelloPosition clonedPosition = this.clone();
 
-        // Get all possible moves for the player and print them
-        LinkedList<OthelloAction> list = clonedPosition.getMoves();
-        System.out.println("Possible moves were:");
-        for (OthelloAction othelloAction : list) {
-            System.out.println("Possible move: " + othelloAction.row + ", " + othelloAction.column);
-        }
-
         // Passing move
         if (action.pass || getMoves().isEmpty()) {
             clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
-            System.out.println("Passing move");
             return clonedPosition;
         }
 
@@ -443,27 +435,17 @@ public class OthelloPosition {
             player = 'B';
         }
 
-        if (maxPlayer) {
-            System.out.println("White's move");
-        } else {
-            System.out.println("Black's move");
-        }
-
         nrToFlip = 0;
         //directions.clear();
 
         // Putting the move on the board
         if (isCandidate(row, column) && isMove(row, column)) {
             // If isMove is true here we have to flip the tiles
-            System.out.println("Making a move...");
             clonedPosition.board[row][column] = player;
-            System.out.println("will flip " + nrToFlip + " tiles. Might not work");
             List<String> directions = computeDirections(row, column);
-            System.out.println("Directions to flip should be: " + directions);
             clonedPosition.checkDirectionsToFlip(row, column, directions);
         } else {
             throw new IllegalMoveException(action);
-            //System.out.println("No move");
         }
 
         // Change what player has the move
@@ -515,39 +497,30 @@ public class OthelloPosition {
      */
     private void checkDirectionsToFlip(int row, int col, List<String> directions) {
         for (String dir : directions) {
-            System.out.println("Direction to flip: " + dir);
             switch (dir) {
                 case "N":
                     flipDirection(row, col, -1, 0);
-                    System.out.println("Flipping north");
                     break;
                 case "NE":
                     flipDirection(row, col, -1, 1);
-                    System.out.println("Flipping northeast");
                     break;
                 case "E":
                     flipDirection(row, col, 0, 1);
-                    System.out.println("Flipping east");
                     break;
                 case "SE":
                     flipDirection(row, col, 1, 1);
-                    System.out.println("Flipping southeast");
                     break;
                 case "S":
                     flipDirection(row, col, 1, 0);
-                    System.out.println("Flipping south");
                     break;
                 case "SW":
                     flipDirection(row, col, 1, -1);
-                    System.out.println("Flipping southwest");
                     break;
                 case "W":
                     flipDirection(row, col, 0, -1);
-                    System.out.println("Flipping west");
                     break;
                 case "NW":
                     flipDirection(row, col, -1, -1);
-                    System.out.println("Flipping northwest");
                     break;
             }
         }
