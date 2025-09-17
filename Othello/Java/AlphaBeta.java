@@ -15,11 +15,12 @@ public class AlphaBeta implements OthelloAlgorithm {
 	protected int searchDepth;
 	protected static final int DefaultDepth = 7;
 	protected OthelloEvaluator evaluator;
-
-	protected final int NODE_INTERVAL = 1024;
+	private OthelloAction bestMove;
+	private final int NODE_INTERVAL = 1024;
 	private long timeLimit;
 	private long startTime;
 	private int nodes;
+	private boolean abort;
 
 	public AlphaBeta() {
 		evaluator = new CountingEvaluator();
@@ -50,9 +51,11 @@ public class AlphaBeta implements OthelloAlgorithm {
 	}
 
 	// Perhaps change the algo to return int rather than OthelloAction for performance improvements.
+	// Should probably add a win condition, or else it is going to keep searching until the time
+	// limit is reached, even if there are no more moves left.
 	public OthelloAction evaluate(OthelloPosition pos) {
 		// TODO: implement the alpha-beta algorithm
-		OthelloAction bestMove = maxValue(pos, -9999, 9999, 0);
+		maxValue(pos, -9999, 9999, 0);
 
 		System.out.println("Search depth: " + searchDepth);
 		System.out.println("Value in bestMove: " + bestMove.getValue() + "\n");
@@ -68,22 +71,15 @@ public class AlphaBeta implements OthelloAlgorithm {
 	also the current value of the parent node), then the rest of the child moves are discarded, since
 	the parent only wants the lowest value of its children.
 	*/
-	private OthelloAction maxValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
-		nodes++;
-		if (nodes == NODE_INTERVAL) {
-			nodes = 0;
-			if (System.nanoTime() - startTime >= timeLimit) {
-				return 0;
-			}
+	private int maxValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
+		timeCheck();
+		if (abort) {
+			return 0;
+		} else if (currentSearchDepth == searchDepth) {
+			return evaluator.evaluate(pos);
 		}
 
 		LinkedList<OthelloAction> moves = pos.getMoves();
-
-		if (currentSearchDepth == searchDepth || (moves.size() == 1 && moves.getFirst().isPassMove())) {
-			OthelloAction action = moves.getFirst();
-			action.setValue(evaluator.evaluate(pos));
-			return action;
-		}
 
 		int value = -9999; // Use a global constant instead
 		OthelloAction bestMove = null;
@@ -97,19 +93,18 @@ public class AlphaBeta implements OthelloAlgorithm {
 			try {
 				OthelloPosition newPos = pos.makeMove(move);
 
-				move.setValue(minValue(newPos, a, b, currentSearchDepth + 1).getValue());
-				a = max(a, value);
-
-				if (move.getValue() > value) {
+				int childValue = minValue(newPos, a, b, currentSearchDepth + 1);
+				if (childValue > value) {
 					bestMove = move;
-					value = move.getValue();
+					value = childValue;
 				}
 
 				// Debugging
 				if (currentSearchDepth == 0) {
-					values.add(move.getValue());
+					values.add(childValue);
 				}
 
+				a = max(a, value);
 				if (a >= b) {
 					break;
 				}
@@ -121,25 +116,19 @@ public class AlphaBeta implements OthelloAlgorithm {
 		if (currentSearchDepth == 0) {
 			System.out.println(values);
 		}
-		return bestMove;
+		this.bestMove = bestMove;
+		return value;
 	}
 
-	private OthelloAction minValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
-		nodes++;
-		if (nodes == NODE_INTERVAL) {
-			nodes = 0;
-			if (System.nanoTime() - startTime >= timeLimit) {
-				return 0;
-			}
+	private int minValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
+		timeCheck();
+		if (abort) {
+			return 0;
+		} else if (currentSearchDepth == searchDepth) {
+			return evaluator.evaluate(pos);
 		}
 
 		LinkedList<OthelloAction> moves = pos.getMoves();
-
-		if (currentSearchDepth == searchDepth || (moves.size() == 1 && moves.getFirst().isPassMove())) {
-			OthelloAction action = moves.getFirst();
-			action.setValue(evaluator.evaluate(pos));
-			return action;
-		}
 
 		int value = 9999;
 		OthelloAction bestMove = null;
@@ -148,14 +137,13 @@ public class AlphaBeta implements OthelloAlgorithm {
 			try {
 				OthelloPosition newPos = pos.makeMove(move);
 
-				move.setValue(maxValue(newPos, a, b, currentSearchDepth + 1).getValue());
-				b = min(b, value);
-
-				if (move.getValue() < value) {
+				int childValue = maxValue(newPos, a, b, currentSearchDepth + 1);
+				if (childValue < value) {
 					bestMove = move;
-					value = move.getValue();
+					value = childValue;
 				}
 
+				b = min(b, value);
 				if (a >= b) {
 					break;
 				}
@@ -164,6 +152,18 @@ public class AlphaBeta implements OthelloAlgorithm {
 			}
 		}
 
-		return bestMove;
+		this.bestMove = bestMove;
+		return value;
+	}
+
+	private void timeCheck() {
+		nodes++;
+		if (nodes == NODE_INTERVAL) {
+			nodes = 0;
+			if (System.nanoTime() - startTime >= timeLimit) {
+				abort = true;
+			}
+		}
 	}
 }
+
