@@ -116,6 +116,9 @@ public class OthelloPosition {
                 }
             }
         }
+        if (moves.isEmpty()) {
+            moves.add(new OthelloAction(-1, -1, true));
+        }
         return moves;
     }
 
