@@ -445,6 +445,7 @@ public class OthelloPosition {
             List<String> directions = computeDirections(row, column);
             clonedPosition.checkDirectionsToFlip(row, column, directions);
         } else {
+            System.out.println("Illegal move: " + action);
             throw new IllegalMoveException(action);
         }
 

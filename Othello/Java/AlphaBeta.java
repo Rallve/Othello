@@ -44,7 +44,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 		OthelloAction bestMove = new OthelloAction(-1, -1, true);
 
 		maxValue(pos, -9999, 9999, bestMove, 0);
-
+		
 		return bestMove;
 	}
 
@@ -58,6 +58,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 	*/
 	private int maxValue(OthelloPosition pos, int a, int b, OthelloAction bestMove, int currentSearchDepth) {
 		LinkedList<OthelloAction> moves = pos.getMoves();
+		pos.illustrate();
 		if (moves.isEmpty() || currentSearchDepth == searchDepth) {
 			return evaluator.evaluate(pos);
 		}
@@ -89,6 +90,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 
 	private int minValue(OthelloPosition pos, int a, int b, OthelloAction bestMove, int currentSearchDepth) {
 		LinkedList<OthelloAction> moves = pos.getMoves();
+		pos.illustrate();
 		if (moves.isEmpty() || currentSearchDepth == searchDepth) {
 			return evaluator.evaluate(pos);
 		}
