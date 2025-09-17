@@ -45,26 +45,25 @@ public class Othello{
 	// ---------------------------------------------------------------------
     // TODO: replace the fixed-depth implementation with Iterative Deepening Search
     // ---------------------------------------------------------------------
-		int maxTimeMillis = 10000;
-
 		Scanner scanner = new Scanner(System.in);
+		long maxTimeNano = 10_000_000_000L;
+
 		while (true) {
 			System.out.println((pos.toMove() ? "White" : "Black") + " move:");
 			if (pos.toMove()) {
-				long startTime = System.currentTimeMillis();
+				long startTime = System.nanoTime();
 				int depth = 1;
 
-				// Add a second condition so that it can end early if the entire tree has been searched. (maybe not necessary)
 				// Also, change it to cancel mid-search if the time limit is reached.
 				// Save the best move from previous searches.
-				// (perhaps only keep moves from branches that reached the depth limit before the time expired)
-				// (what about early winning positions? is the whole picture (all branches) more important than depth?)
-				while (startTime + maxTimeMillis > System.currentTimeMillis()) {
+				while (System.nanoTime() - startTime <= maxTimeNano) {
 					algorithm.setSearchDepth(depth);
+					algorithm.setTimeLimit(maxTimeNano, startTime); // Is it okay to change the interface?
+
 					move = algorithm.evaluate(pos);
 					depth++;
 				}
-				System.out.println("IDS finished in " + (System.currentTimeMillis() - startTime) + " ms at depth " + (depth - 1) + ". (Max: " + maxTimeMillis + " ms.)");
+				System.out.println("IDS finished in " + ((System.nanoTime() - startTime) / 1000000) + " ms at depth " + (depth - 1) + ". (Max: " + (maxTimeNano / 1000000) + " ms.)");
 			} else {
 				System.out.println("Enter your move: ");
 				String userInput = scanner.nextLine();
