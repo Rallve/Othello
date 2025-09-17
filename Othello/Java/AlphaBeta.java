@@ -1,5 +1,7 @@
 import static java.lang.Math.max;
 import static java.lang.Math.min;
+
+import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
@@ -26,7 +28,6 @@ public class AlphaBeta implements OthelloAlgorithm {
 
 	public AlphaBeta(OthelloEvaluator eval, int depth) {
 		evaluator = eval;
-		//Här sätts searchdepth, vi ska ändra detta till IDS
 		searchDepth = depth;
 	}
 
@@ -38,12 +39,13 @@ public class AlphaBeta implements OthelloAlgorithm {
 		searchDepth = depth;
 	}
 
-	// Update this to take searchDepth into consideration.
+	// Perhaps change the algo to return ints rather than OthelloActions for performance improvements.
 	public OthelloAction evaluate(OthelloPosition pos) {
 		// TODO: implement the alpha-beta algorithm
-		OthelloAction bestMove = new OthelloAction(-1, -1, true);
+		OthelloAction bestMove = maxValue(pos, -9999, 9999, 0);
 
-		maxValue(pos, -9999, 9999, bestMove, 0);
+		System.out.println("Search depth: " + searchDepth);
+		System.out.println("Value in bestMove: " + bestMove.getValue() + "\n");
 
 		return bestMove;
 	}
@@ -56,65 +58,86 @@ public class AlphaBeta implements OthelloAlgorithm {
 	also the current value of the parent node), then the rest of the child moves are discarded, since
 	the parent only wants the lowest value of its children.
 	*/
-	private int maxValue(OthelloPosition pos, int a, int b, OthelloAction bestMove, int currentSearchDepth) {
+	private OthelloAction maxValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
 		LinkedList<OthelloAction> moves = pos.getMoves();
-		if (moves.isEmpty() || currentSearchDepth == searchDepth) {
-			return evaluator.evaluate(pos);
+
+		if (currentSearchDepth == searchDepth || (moves.size() == 1 && moves.getFirst().isPassMove())) {
+			OthelloAction action = moves.getFirst();
+			action.setValue(evaluator.evaluate(pos));
+			return action;
 		}
 
 		int value = -9999; // Use a global constant instead
+		OthelloAction bestMove = null;
+
+		ArrayList<Integer> values = null;
+		if (currentSearchDepth == 0) {
+			values = new ArrayList<>();
+		}
 
 		for (OthelloAction move : moves) {
 			try {
 				OthelloPosition newPos = pos.makeMove(move);
-				value = max(value, minValue(newPos, a, b, bestMove, currentSearchDepth + 1));
+
+				move.setValue(minValue(newPos, a, b, currentSearchDepth + 1).getValue());
 				a = max(a, value);
+
+				if (move.getValue() > value) {
+					bestMove = move;
+					value = move.getValue();
+				}
+
+				// Debugging
+				if (currentSearchDepth == 0) {
+					values.add(move.getValue());
+				}
 
 				if (a >= b) {
 					break;
 				}
-
-				bestMove.setRow(move.getRow());
-				bestMove.setColumn(move.getColumn());
-				bestMove.setValue(value);
-				bestMove.setPassMove(false);
-
 			} catch (IllegalMoveException e) {
 				System.err.println("Illegal move!");
 			}
 		}
 
-		return value;
+		if (currentSearchDepth == 0) {
+			System.out.println(values);
+		}
+		return bestMove;
 	}
 
-	private int minValue(OthelloPosition pos, int a, int b, OthelloAction bestMove, int currentSearchDepth) {
+	private OthelloAction minValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
 		LinkedList<OthelloAction> moves = pos.getMoves();
-		if (moves.isEmpty() || currentSearchDepth == searchDepth) {
-			return evaluator.evaluate(pos);
+
+		if (currentSearchDepth == searchDepth || (moves.size() == 1 && moves.getFirst().isPassMove())) {
+			OthelloAction action = moves.getFirst();
+			action.setValue(evaluator.evaluate(pos));
+			return action;
 		}
 
 		int value = 9999;
+		OthelloAction bestMove = null;
 
 		for (OthelloAction move : moves) {
 			try {
 				OthelloPosition newPos = pos.makeMove(move);
-				value = min(value, maxValue(newPos, a, b, bestMove, currentSearchDepth + 1));
+
+				move.setValue(maxValue(newPos, a, b, currentSearchDepth + 1).getValue());
 				b = min(b, value);
+
+				if (move.getValue() < value) {
+					bestMove = move;
+					value = move.getValue();
+				}
 
 				if (a >= b) {
 					break;
 				}
-
-				bestMove.setRow(move.getRow());
-				bestMove.setColumn(move.getColumn());
-				bestMove.setValue(value);
-				bestMove.setPassMove(false);
-
 			} catch (IllegalMoveException e) {
 				System.err.println("Illegal move!");
 			}
 		}
 
-		return value;
+		return bestMove;
 	}
 }
