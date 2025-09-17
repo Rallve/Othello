@@ -1,3 +1,5 @@
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.Scanner;
 
 public class Othello{
@@ -27,7 +29,7 @@ public class Othello{
 	String posString;
 	OthelloPosition pos;
 	OthelloAlgorithm algorithm;
-	OthelloAction move;
+	OthelloAction move = new OthelloAction(-1, -1, true);
 	
 	if(args.length > 0){
 	    posString = args[0];
@@ -43,18 +45,26 @@ public class Othello{
 	// ---------------------------------------------------------------------
     // TODO: replace the fixed-depth implementation with Iterative Deepening Search
     // ---------------------------------------------------------------------
-	// Set the depth that AlbphaBeta will search to.
-	algorithm.setSearchDepth(7);
-	// Evaluate the position
-	//move = algorithm.evaluate(pos);
-	// Send the chosen move to stdout (print it)
-	//move.print();
+		int maxTimeMillis = 10000;
 
 		Scanner scanner = new Scanner(System.in);
 		while (true) {
 			System.out.println((pos.toMove() ? "White" : "Black") + " move:");
 			if (pos.toMove()) {
-				move = algorithm.evaluate(pos);
+				long startTime = System.currentTimeMillis();
+				int depth = 1;
+
+				// Add a second condition so that it can end early if the entire tree has been searched. (maybe not necessary)
+				// Also, change it to cancel mid-search if the time limit is reached.
+				// Save the best move from previous searches.
+				// (perhaps only keep moves from branches that reached the depth limit before the time expired)
+				// (what about early winning positions? is the whole picture (all branches) more important than depth?)
+				while (startTime + maxTimeMillis > System.currentTimeMillis()) {
+					algorithm.setSearchDepth(depth);
+					move = algorithm.evaluate(pos);
+					depth++;
+				}
+				System.out.println("IDS finished in " + (System.currentTimeMillis() - startTime) + " ms at depth " + (depth - 1) + ". (Max: " + maxTimeMillis + " ms.)");
 			} else {
 				System.out.println("Enter your move: ");
 				String userInput = scanner.nextLine();
