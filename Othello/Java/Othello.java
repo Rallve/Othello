@@ -1,5 +1,6 @@
 import java.util.Scanner;
-    public class Othello {
+
+public class Othello {
     /**
      * Main entry point for the Othello game search.
      *
@@ -19,28 +20,35 @@ import java.util.Scanner;
      * Author: Henrik Björklund
      */
     public static void main(String[] args) {
+		String posString;
+		long maxTimeNano;
+		OthelloPosition pos;
+		OthelloAlgorithm algorithm;
+		OthelloAction move = new OthelloAction(-1, -1, true);
 
-	String posString;
-	OthelloPosition pos;
-	OthelloAlgorithm algorithm;
-	OthelloAction move = new OthelloAction(-1, -1, true);
-	
-	if(args.length > 0){
-	    posString = args[0];
-	}else{
-	    posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
-	}
-	//System.out.println(posString);
-	pos = new OthelloPosition(posString);
-	pos.illustrate(); //Only for debugging. The test script has its own print method
-	
-	// Which evaluator (heuristics) should be used
-	algorithm = new AlphaBeta(new CountingEvaluator());
-	// ---------------------------------------------------------------------
-    // TODO: replace the fixed-depth implementation with Iterative Deepening Search
-    // ---------------------------------------------------------------------
+        maxTimeNano = switch (args.length) {
+            case 1 -> {
+                posString = args[0];
+                yield 5_000_000_000L;
+            }
+            case 2 -> {
+                posString = args[0];
+                yield Long.parseLong(args[1]) * 1_000_000_000L;
+            }
+            default -> {
+                posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
+                yield 5_000_000_000L;
+            }
+        };
+
+		//System.out.println(posString);
+		pos = new OthelloPosition(posString);
+		pos.illustrate(); //Only for debugging. The test script has its own print method
+
+		// Which evaluator (heuristics) should be used
+		algorithm = new AlphaBeta(new CountingEvaluator());
+
 		Scanner scanner = new Scanner(System.in);
-		long maxTimeNano = 10_000_000_000L;
 
 		while (true) {
 			System.out.println((pos.toMove() ? "White" : "Black") + " move:");
