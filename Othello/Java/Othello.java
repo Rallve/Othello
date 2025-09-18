@@ -1,7 +1,5 @@
-import java.sql.Timestamp;
-import java.time.Instant;
 import java.util.Scanner;
-
+    public class Othello {
     /**
      * Main entry point for the Othello game search.
      *
@@ -73,6 +71,6 @@ import java.util.Scanner;
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-		}*/
+		}
     }
 }
