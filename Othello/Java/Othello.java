@@ -1,5 +1,8 @@
+
 import java.util.Scanner;
-    public class Othello {
+
+public class Othello {
+
     /**
      * Main entry point for the Othello game search.
      *
@@ -20,29 +23,44 @@ import java.util.Scanner;
      */
     public static void main(String[] args) {
 
-	String posString;
-	OthelloPosition pos;
-	OthelloAlgorithm algorithm;
-	OthelloAction move = new OthelloAction(-1, -1, true);
-	
-	if(args.length > 0){
-	    posString = args[0];
-	}else{
-	    posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
-	}
-	//System.out.println(posString);
-	pos = new OthelloPosition(posString);
-	pos.illustrate(); //Only for debugging. The test script has its own print method
-	
-	// Which evaluator (heuristics) should be used
-	algorithm = new AlphaBeta(new CountingEvaluator());
-	// ---------------------------------------------------------------------
-    // TODO: replace the fixed-depth implementation with Iterative Deepening Search
-    // ---------------------------------------------------------------------
-		Scanner scanner = new Scanner(System.in);
-		long maxTimeNano = 10_000_000_000L;
+        String posString;
+        OthelloPosition pos;
+        OthelloAlgorithm algorithm;
+        OthelloAction move = new OthelloAction(-1, -1, true);
 
-		while (true) {
+        if (args.length > 0) {
+            posString = args[0];
+        } else {
+            posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
+        }
+        //System.out.println(posString);
+        pos = new OthelloPosition(posString);
+        pos.illustrate(); //Only for debugging. The test script has its own print method
+
+        // Which evaluator (heuristics) should be used
+        algorithm = new AlphaBeta(new CountingEvaluator());
+
+        Scanner scanner = new Scanner(System.in);
+        long maxTimeNano = 10_000_000_000L;
+
+        OthelloPosition newpos;
+        newpos = pos;
+        int i = 0;
+        while (i < 60) {
+            move = algorithm.evaluate(newpos);
+            i++;
+            try {
+				System.out.println((newpos.toMove() ? "Black" : "White") + " move:");
+                newpos = newpos.makeMove(move);
+                move.print();
+                
+                newpos.illustrate();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        /* while (true) {
 			System.out.println((pos.toMove() ? "White" : "Black") + " move:");
 			if (pos.toMove()) {
 				long startTime = System.nanoTime();
@@ -71,6 +89,6 @@ import java.util.Scanner;
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-		}
+		} */
     }
 }

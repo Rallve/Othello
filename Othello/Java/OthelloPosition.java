@@ -32,7 +32,6 @@ public class OthelloPosition {
      */
     protected char[][] board;
 
-    private int nrToFlip = 0;
     //private List<String> directions = new ArrayList<String>();
 
     /**
@@ -171,7 +170,6 @@ public class OthelloPosition {
             return false;
         }
         for (int i = row - 2; i > 0; i--) {
-            nrToFlip++;
             if (isFree(i, column)) {
                 return false;
             }
@@ -190,7 +188,6 @@ public class OthelloPosition {
             return false;
         }
         for (int i = column + 2; i <= BOARD_SIZE; i++) {
-            nrToFlip++;
             if (isFree(row, i)) {
                 return false;
             }
@@ -209,7 +206,6 @@ public class OthelloPosition {
             return false;
         }
         for (int i = row + 2; i <= BOARD_SIZE; i++) {
-            nrToFlip++;
             if (isFree(i, column)) {
                 return false;
             }
@@ -228,7 +224,6 @@ public class OthelloPosition {
             return false;
         }
         for (int i = column - 2; i > 0; i--) {
-            nrToFlip++;
             if (isFree(row, i)) {
                 return false;
             }
@@ -247,7 +242,6 @@ public class OthelloPosition {
             return false;
         }
         for (int i = 2; row - i > 0 && column + i <= BOARD_SIZE; i++) {
-            nrToFlip++;
             if (isFree(row - i, column + i)) {
                 return false;
             }
@@ -266,7 +260,6 @@ public class OthelloPosition {
             return false;
         }
         for (int i = 2; row + i <= BOARD_SIZE && column + i <= BOARD_SIZE; i++) {
-            nrToFlip++;
             if (isFree(row + i, column + i)) {
                 return false;
             }
@@ -285,7 +278,6 @@ public class OthelloPosition {
             return false;
         }
         for (int i = 2; row + i <= BOARD_SIZE && column - i > 0; i++) {
-            nrToFlip++;
             if (isFree(row + i, column - i)) {
                 return false;
             }
@@ -304,7 +296,6 @@ public class OthelloPosition {
             return false;
         }
         for (int i = 2; row - i > 0 && column - i > 0; i++) {
-            nrToFlip++;
             if (isFree(row - i, column - i)) {
                 return false;
             }
@@ -438,7 +429,6 @@ public class OthelloPosition {
             player = 'B';
         }
 
-        nrToFlip = 0;
         //directions.clear();
 
         // Putting the move on the board

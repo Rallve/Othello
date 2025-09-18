@@ -53,7 +53,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 	// Should probably add a win condition, or else it is going to keep searching until the time
 	// limit is reached, even if there are no more moves left.
 	public OthelloAction evaluate(OthelloPosition pos) {
-		// TODO: implement the alpha-beta algorithm
+		
 		maxValue(pos, -9999, 9999, 0);
 
 		System.out.println("Search depth: " + searchDepth);
@@ -91,6 +91,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 		for (OthelloAction move : moves) {
 			try {
 				OthelloPosition newPos = pos.makeMove(move);
+				//newPos.illustrate(); // Debugging
 
 				int childValue = minValue(newPos, a, b, currentSearchDepth + 1);
 				if (childValue > value) {
@@ -135,6 +136,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 		for (OthelloAction move : moves) {
 			try {
 				OthelloPosition newPos = pos.makeMove(move);
+				//newPos.illustrate(); // Debugging
 
 				int childValue = maxValue(newPos, a, b, currentSearchDepth + 1);
 				if (childValue < value) {
