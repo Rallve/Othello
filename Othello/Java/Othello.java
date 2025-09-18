@@ -79,6 +79,10 @@ public class Othello {
 				move.print();
 				pos = pos.makeMove(move);
 				pos.illustrate();
+
+				if (pos.isGameOver()) {
+					break;
+				}
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
