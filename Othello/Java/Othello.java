@@ -72,7 +72,10 @@ public class Othello {
 					algorithm.setSearchDepth(depth);
 					algorithm.setTimeLimit(maxTimeNano, startTime); // Is it okay to change the interface?
 
-					move = algorithm.evaluate(pos);
+					OthelloAction bestMove = algorithm.evaluate(pos);
+					if (bestMove != null) {
+						move = bestMove;
+					}
 					depth++;
 				}
 				System.out.println("IDS finished in " + ((System.nanoTime() - startTime) / 1000000) + " ms at depth " + (depth - 1) + ". (Max: " + (maxTimeNano / 1000000) + " ms.)");

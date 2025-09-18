@@ -18,8 +18,8 @@ public class AlphaBeta implements OthelloAlgorithm {
 	private final int NODE_INTERVAL = 1024;
 	private long timeLimit;
 	private long startTime;
-	private int nodes;
-	private boolean abort;
+	private int nodes = 0;
+	private boolean abort = false;
 
 	public AlphaBeta() {
 		evaluator = new CountingEvaluator();
@@ -47,6 +47,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 	public void setTimeLimit(long timeLimit, long startTime) {
 		this.timeLimit = timeLimit;
 		this.startTime = startTime;
+		abort = false;
 	}
 
 	// Perhaps change the algo to return int rather than OthelloAction for performance improvements.
@@ -56,10 +57,13 @@ public class AlphaBeta implements OthelloAlgorithm {
 		
 		maxValue(pos, -9999, 9999, 0);
 
-		System.out.println("Search depth: " + searchDepth);
-		System.out.println("Value in bestMove: " + bestMove.getValue() + "\n");
-
-		return bestMove;
+		if (abort) {
+			return null;
+		} else {
+			System.out.println("Search depth: " + searchDepth);
+			System.out.println("Value in bestMove: " + bestMove.getValue() + "\n");
+			return bestMove;
+		}
 	}
 
 	/*
@@ -116,6 +120,8 @@ public class AlphaBeta implements OthelloAlgorithm {
 		if (currentSearchDepth == 0) {
 			System.out.println(values);
 		}
+        assert bestMove != null;
+        bestMove.setValue(value);
 		this.bestMove = bestMove;
 		return value;
 	}
@@ -152,7 +158,8 @@ public class AlphaBeta implements OthelloAlgorithm {
 				System.err.println("Illegal move!");
 			}
 		}
-
+		assert bestMove != null;
+		bestMove.setValue(value);
 		this.bestMove = bestMove;
 		return value;
 	}
