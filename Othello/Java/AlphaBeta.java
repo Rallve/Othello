@@ -50,9 +50,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 		abort = false;
 	}
 
-	// Perhaps change the algo to return int rather than OthelloAction for performance improvements.
-	// Should probably add a win condition, or else it is going to keep searching until the time
-	// limit is reached, even if there are no more moves left.
+	// It is necessary to return the highest currentSearchDepth to Othello if I want to cancel the algo early.
 	public OthelloAction evaluate(OthelloPosition pos) {
 		// TODO: implement the alpha-beta algorithm
 		maxValue(pos, -9999, 9999, 0);
@@ -75,14 +73,14 @@ public class AlphaBeta implements OthelloAlgorithm {
 	the parent only wants the lowest value of its children.
 	*/
 	private int maxValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
+		LinkedList<OthelloAction> moves = pos.getMoves();
+
 		timeCheck();
 		if (abort) {
 			return 0;
-		} else if (currentSearchDepth == searchDepth) {
+		} else if (currentSearchDepth == searchDepth || moves.isEmpty()) {
 			return evaluator.evaluate(pos);
 		}
-
-		LinkedList<OthelloAction> moves = pos.getMoves();
 
 		int value = -9999; // Use a global constant instead
 		OthelloAction bestMove = null;
@@ -126,14 +124,14 @@ public class AlphaBeta implements OthelloAlgorithm {
 	}
 
 	private int minValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
+		LinkedList<OthelloAction> moves = pos.getMoves();
+
 		timeCheck();
 		if (abort) {
 			return 0;
-		} else if (currentSearchDepth == searchDepth) {
+		} else if (currentSearchDepth == searchDepth || moves.isEmpty()) {
 			return evaluator.evaluate(pos);
 		}
-
-		LinkedList<OthelloAction> moves = pos.getMoves();
 
 		int value = 9999;
 		OthelloAction bestMove = null;
