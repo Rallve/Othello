@@ -19,6 +19,8 @@ public class OthelloPosition {
      */
     protected boolean maxPlayer;
 
+    protected int nrOfPasses = 0;
+
     /**
      * The representation of the board. For convenience, the array actually has
      * two columns and two rows more that the actual game board. The 'middle' is
@@ -100,25 +102,33 @@ public class OthelloPosition {
      */
     public LinkedList<OthelloAction> getMoves() {
         boolean[][] candidates = new boolean[BOARD_SIZE][BOARD_SIZE];
-        LinkedList<OthelloAction> moves = new LinkedList<OthelloAction>();
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            for (int j = 0; j < BOARD_SIZE; j++) {
-                candidates[i][j] = isCandidate(i + 1, j + 1);
+        LinkedList<OthelloAction> moves = new LinkedList<>();
+
+        if (nrOfPasses != 2) {
+            for (int i = 0; i < BOARD_SIZE; i++) {
+                for (int j = 0; j < BOARD_SIZE; j++) {
+                    candidates[i][j] = isCandidate(i + 1, j + 1);
+                }
             }
-        }
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            for (int j = 0; j < BOARD_SIZE; j++) {
-                if (candidates[i][j]) {
-                    if (isMove(i + 1, j + 1)) {
-                        moves.add(new OthelloAction(i + 1, j + 1));
+            for (int i = 0; i < BOARD_SIZE; i++) {
+                for (int j = 0; j < BOARD_SIZE; j++) {
+                    if (candidates[i][j]) {
+                        if (isMove(i + 1, j + 1)) {
+                            moves.add(new OthelloAction(i + 1, j + 1));
+                        }
                     }
                 }
             }
+            if (moves.isEmpty()) {
+                moves.add(new OthelloAction(-1, -1, true));
+            }
         }
-        if (moves.isEmpty()) {
-            moves.add(new OthelloAction(-1, -1, true));
-        }
+
         return moves;
+    }
+
+    public boolean isGameOver() {
+        return nrOfPasses == 2;
     }
 
     /**
@@ -414,8 +424,9 @@ public class OthelloPosition {
         OthelloPosition clonedPosition = this.clone();
 
         // Passing move
-        if (action.pass || getMoves().isEmpty()) {
+        if (action.pass) {
             clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
+            nrOfPasses++;
             return clonedPosition;
         }
 
@@ -444,7 +455,7 @@ public class OthelloPosition {
 
         // Change what player has the move
         clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
-
+        nrOfPasses = 0;
         return clonedPosition;
     }
 

@@ -52,12 +52,10 @@ public class AlphaBeta implements OthelloAlgorithm {
         abort = false;
     }
 
-    // Perhaps change the algo to return int rather than OthelloAction for performance improvements.
-    // Should probably add a win condition, or else it is going to keep searching until the time
-    // limit is reached, even if there are no more moves left.
-    public OthelloAction evaluate(OthelloPosition pos) {
-        startTime = System.nanoTime();
-        maxValue(pos, -9999, 9999, 0);
+	// It is necessary to return the highest currentSearchDepth to Othello if I want to cancel the algo early.
+	public OthelloAction evaluate(OthelloPosition pos) {
+		// TODO: implement the alpha-beta algorithm
+		maxValue(pos, -9999, 9999, 0);
 
         if (abort) {
             return null;
@@ -75,16 +73,16 @@ public class AlphaBeta implements OthelloAlgorithm {
 	If the currently highest value is higher than the value of an earlier sibling node (and thus
 	also the current value of the parent node), then the rest of the child moves are discarded, since
 	the parent only wants the lowest value of its children.
-     */
-    private int maxValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
-        timeCheck();
-        if (abort) {
-            return 0;
-        } else if (currentSearchDepth == searchDepth) {
-            return evaluator.evaluate(pos);
-        }
+	*/
+	private int maxValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
+		LinkedList<OthelloAction> moves = pos.getMoves();
 
-        LinkedList<OthelloAction> moves = pos.getMoves();
+		timeCheck();
+		if (abort) {
+			return 0;
+		} else if (currentSearchDepth == searchDepth || moves.isEmpty()) {
+			return evaluator.evaluate(pos);
+		}
 
         int value = -9999; // Use a global constant instead
         OthelloAction bestMove = null;
@@ -128,15 +126,15 @@ public class AlphaBeta implements OthelloAlgorithm {
         return value;
     }
 
-    private int minValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
-        timeCheck();
-        if (abort) {
-            return 0;
-        } else if (currentSearchDepth == searchDepth) {
-            return evaluator.evaluate(pos);
-        }
+	private int minValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
+		LinkedList<OthelloAction> moves = pos.getMoves();
 
-        LinkedList<OthelloAction> moves = pos.getMoves();
+		timeCheck();
+		if (abort) {
+			return 0;
+		} else if (currentSearchDepth == searchDepth || moves.isEmpty()) {
+			return evaluator.evaluate(pos);
+		}
 
         int value = 9999;
         OthelloAction bestMove = null;
