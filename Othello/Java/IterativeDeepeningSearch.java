@@ -13,7 +13,7 @@ public class IterativeDeepeningSearch {
         OthelloAction move = null;
 
         // Reminder: Test whether the depth condition actually works
-        while (System.nanoTime() - startTime <= maxTimeNano || depth > pos.spacesLeft() * 2) {
+        while (System.nanoTime() - startTime <= maxTimeNano || depth * 2 > pos.spacesLeft()) {
             algorithm.setSearchDepth(depth);
             algorithm.setTimeLimit(maxTimeNano, startTime);
 
