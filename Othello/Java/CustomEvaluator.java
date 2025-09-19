@@ -61,6 +61,7 @@ public class CustomEvaluator implements OthelloEvaluator {
         }
 
         return 100 * (whiteMoves - blackMoves) / total; // Positive score is good for white, negative for black
+        //return 100 * (blackMoves - whiteMoves) / total; // Positive score is good for white, negative for black
     }
 
     // Calculates the difference in number of tiles on the board as a % of total tiles placed
@@ -85,6 +86,7 @@ public class CustomEvaluator implements OthelloEvaluator {
         }
 
         return 100 * (whiteSquares - blackSquares)/ total; // Positive score is good for white, negative for black
+        //return 100 * (blackSquares - whiteSquares) / total; // Positive score is good for white, negative for black
     }
 
     public int calcStability(OthelloPosition pos) {
@@ -263,5 +265,6 @@ public class CustomEvaluator implements OthelloEvaluator {
         }
 
         return whiteStable - blackStable;
+        //return blackStable - whiteStable;
     }
 }
