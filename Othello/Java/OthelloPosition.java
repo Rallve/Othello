@@ -131,6 +131,20 @@ public class OthelloPosition {
         return nrOfPasses == 2;
     }
 
+    public int spacesLeft() {
+        int blackSquares = 0;
+        int whiteSquares = 0;
+        for (int i = 1; i <= OthelloPosition.BOARD_SIZE; i++) {
+            for (int j = 1; j <= OthelloPosition.BOARD_SIZE; j++) {
+                if (board[i][j] == 'W')
+                    whiteSquares++;
+                if (board[i][j] == 'B')
+                    blackSquares++;
+            }
+        }
+        return board.length * board.length - (blackSquares + whiteSquares);
+    }
+
     /**
      * Check if it is possible to do a move from this position (aka able to flip
      * tiles)
