@@ -60,8 +60,8 @@ public class AlphaBeta implements OthelloAlgorithm {
         if (abort) {
             return null;
         } else {
-            //System.out.println("Search depth: " + searchDepth);
-            //System.out.println("Value in bestMove: " + bestMove.getValue() + "\n");
+            System.out.println("Search depth: " + searchDepth);
+            //stem.out.println("Value in bestMove: " + bestMove.getValue() + "\n");
             return bestMove;
         }
     }
