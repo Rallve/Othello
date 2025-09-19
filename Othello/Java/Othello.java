@@ -22,9 +22,8 @@ public class Othello {
     public static void main(String[] args) {
 		String posString;
 		long maxTimeNano;
-		OthelloPosition pos;
 		OthelloAlgorithm algorithm;
-		OthelloAction move = new OthelloAction(-1, -1, true);
+		OthelloPosition pos;
 
         maxTimeNano = switch (args.length) {
             case 1 -> {
@@ -41,34 +40,20 @@ public class Othello {
             }
         };
 
-		//System.out.println(posString);
 		pos = new OthelloPosition(posString);
 		pos.illustrate(); //Only for debugging. The test script has its own print method
 
-		// Which evaluator (heuristics) should be used
 		algorithm = new AlphaBeta(new CountingEvaluator());
+		IterativeDeepeningSearch ids = new IterativeDeepeningSearch(algorithm, maxTimeNano);
 
 		Scanner scanner = new Scanner(System.in);
 
 		while (true) {
+			OthelloAction move;
 			System.out.println((pos.toMove() ? "White" : "Black") + " move:");
 			if (pos.toMove()) {
-				long startTime = System.nanoTime();
-				int depth = 1;
-
-				// Also, change it to cancel mid-search if the time limit is reached.
-				// Save the best move from previous searches.
-				while (System.nanoTime() - startTime <= maxTimeNano) {
-					algorithm.setSearchDepth(depth);
-					algorithm.setTimeLimit(maxTimeNano, startTime); // Is it okay to change the interface?
-
-					OthelloAction bestMove = algorithm.evaluate(pos);
-					if (bestMove != null) {
-						move = bestMove;
-					}
-					depth++;
-				}
-				System.out.println("IDS finished in " + ((System.nanoTime() - startTime) / 1000000) + " ms at depth " + (depth - 1) + ". (Max: " + (maxTimeNano / 1000000) + " ms.)");
+				move = ids.findBestMove(pos);
+				//System.out.println("IDS finished in " + ((System.nanoTime() - startTime) / 1000000) + " ms at depth " + (depth - 1) + ". (Max: " + (maxTimeNano / 1000000) + " ms.)");
 			} else {
 				System.out.println("Enter your move: ");
 				String userInput = scanner.nextLine();
