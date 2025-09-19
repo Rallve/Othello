@@ -1,6 +1,4 @@
 
-import java.util.Scanner;
-
 public class Othello {
 
     /**
@@ -28,31 +26,81 @@ public class Othello {
         OthelloPosition pos;
         OthelloAlgorithm custom;
 
-        maxTimeNano = switch (args.length) {
-            case 1 -> {
+        /* maxTimeNano = switch (args.length) {
+        case 1 -> {
+        posString = args[0];
+        yield 5_000_000_000L;
+        }
+        case 2 -> {
+        posString = args[0];
+        yield Long.parseLong(args[1]) * 1_000_000_000L;
+        }
+        default -> {
+        posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
+        yield 1000_000_000L;
+        }
+        }; */
+        posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
+        maxTimeNano = 1_000_000_000L;
+        switch (args.length) {
+            case 0:
+                System.err.println("0 args given");
+                System.err.println("Usage: java Othello position_string time_limit_seconds");
+                System.exit(1);
+            case 1:
+                System.err.println("Only one argument given.");
+                System.err.println("Usage: java Othello position_string time_limit_seconds");
+                System.exit(1);
+            case 2:
                 posString = args[0];
-                yield 5_000_000_000L;
-            }
-            case 2 -> {
-                posString = args[0];
-                yield Long.parseLong(args[1]) * 1_000_000_000L;
-            }
-            default -> {
-                posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
-                yield 1000_000_000L;
-            }
-        };
+                maxTimeNano = Long.parseLong(args[1]) * 1_000_000_000L;
+                if (posString.length() > 65) {
+                    System.err.println("Error: position string too long, got " + posString.length());
+                    System.exit(1);
+                }
+                if (posString.length() < 65) {
+                    System.err.println("Error: position string too short, got " + posString.length());
+                    System.exit(1);
+                }
+                break;
+        }
 
         pos = new OthelloPosition(posString);
-        pos.illustrate(); //Only for debugging. The test script has its own print method
+        // pos.illustrate(); //Only for debugging. The test script has its own print method
 
+        if (posString.charAt(0) == 'W') {
+            custom = new AlphaBeta(new CustomEvaluatorWhite());
+        } else {
+            custom = new AlphaBeta(new CustomEvaluatorBlack());
+        }
+
+        /* for (String arg : args) {
+            System.out.println("arg: " + arg);
+        } */
+        // System.out.println("Pos string: " + posString);
+        // System.out.println("To start: " + posString.charAt(0));
         algorithm = new AlphaBeta(new CountingEvaluator());
-        custom = new AlphaBeta(new CustomEvaluator());
         IterativeDeepeningSearch ids = new IterativeDeepeningSearch(algorithm, maxTimeNano);
         IterativeDeepeningSearch customIds = new IterativeDeepeningSearch(custom, maxTimeNano);
 
-        Scanner scanner = new Scanner(System.in);
+        // Scanner scanner = new Scanner(System.in);
+        // testProgram(pos, ids, customIds);
+        runRealProgram(pos, customIds);
 
+    }
+
+    private static void runRealProgram(OthelloPosition pos, IterativeDeepeningSearch ids) {
+        OthelloAction move;
+        move = ids.findBestMove(pos);
+        try {
+            move.print();
+            pos = pos.makeMove(move);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static void testProgram(OthelloPosition pos, IterativeDeepeningSearch ids) {
         int i = 0;
         while (i < 62) {
             i++;
@@ -60,10 +108,10 @@ public class Othello {
             System.out.println((pos.toMove() ? "White" : "Black") + " move:");
             // white
             if (pos.toMove()) {
-                move = customIds.findBestMove(pos);
+                move = ids.findBestMove(pos);
 
                 //System.out.println("IDS finished in " + ((System.nanoTime() - startTime) / 1000000) + " ms at depth " + (depth - 1) + ". (Max: " + (maxTimeNano / 1000000) + " ms.)");
-            //lack
+                //lack
             } else {
                 /* System.out.println("Enter your move: ");
 				String userInput = scanner.nextLine();

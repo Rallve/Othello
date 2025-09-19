@@ -1,5 +1,5 @@
 
-public class CustomEvaluator implements OthelloEvaluator {
+public class CustomEvaluatorBlack implements OthelloEvaluator {
 
     final int[][] scoreBoard = {
         {20, -3, 11, 8, 8, 11, -3, 20},
@@ -33,9 +33,9 @@ public class CustomEvaluator implements OthelloEvaluator {
         int score = 0;
         for (int i = 1; i <= OthelloPosition.BOARD_SIZE; i++) {
             for (int j = 1; j <= OthelloPosition.BOARD_SIZE; j++) {
-                if (pos.board[i][j] == 'W') {
+                if (pos.board[i][j] == 'B') {
                     score += scoreBoard[i - 1][j - 1];
-                } else if (pos.board[i][j] == 'B') {
+                } else if (pos.board[i][j] == 'W') {
                     score -= scoreBoard[i - 1][j - 1];
                 }
             }
@@ -59,9 +59,7 @@ public class CustomEvaluator implements OthelloEvaluator {
         if (total == 0) {
             return 0;
         }
-
-        return 100 * (whiteMoves - blackMoves) / total; // Positive score is good for white, negative for black
-        //return 100 * (blackMoves - whiteMoves) / total; // Positive score is good for white, negative for black
+        return 100 * (blackMoves - whiteMoves) / total; // Positive score is good for white, negative for black
     }
 
     // Calculates the difference in number of tiles on the board as a % of total tiles placed
@@ -85,8 +83,7 @@ public class CustomEvaluator implements OthelloEvaluator {
             return 0;
         }
 
-        return 100 * (whiteSquares - blackSquares)/ total; // Positive score is good for white, negative for black
-        //return 100 * (blackSquares - whiteSquares) / total; // Positive score is good for white, negative for black
+        return 100 * (blackSquares - whiteSquares) / total; // Positive score is good for white, negative for black
     }
 
     public int calcStability(OthelloPosition pos) {
@@ -264,7 +261,6 @@ public class CustomEvaluator implements OthelloEvaluator {
             }
         }
 
-        return whiteStable - blackStable;
-        //return blackStable - whiteStable;
+        return blackStable - whiteStable;
     }
 }
