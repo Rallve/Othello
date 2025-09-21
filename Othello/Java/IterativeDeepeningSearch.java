@@ -1,18 +1,31 @@
+/**
+ * Implements Iterative Deepening Search to find the best possible move.
+ *
+ * @author dv23lgn
+ *
+ */
 public class IterativeDeepeningSearch {
     private final long maxTimeNano;
     private final OthelloAlgorithm algorithm;
 
+    /**
+     * Creates a new IDS object with a specified algorithm and time limit.
+     */
     public IterativeDeepeningSearch(OthelloAlgorithm algorithm, long maxTimeNano) {
         this.algorithm = algorithm;
         this.maxTimeNano = maxTimeNano;
     }
 
+    /**
+     * Finds and returns the best move by executing the algorithm with increasing
+     * depth. Saves the best move from the last finished search.
+     * Returns null if the game is over.
+     */
     public OthelloAction findBestMove(OthelloPosition pos) {
         long startTime = System.nanoTime();
         int depth = 1;
         OthelloAction move = null;
 
-        // Reminder: Test whether the depth condition actually works
         while (System.nanoTime() - startTime <= maxTimeNano && depth < pos.spacesLeft() * 2) {
             algorithm.setSearchDepth(depth);
             algorithm.setTimeLimit(maxTimeNano, startTime);
@@ -23,11 +36,6 @@ public class IterativeDeepeningSearch {
             }
             depth++;
         }
-
-        if (move == null) {
-            System.err.println("No best move was found!");
-        }
-
         return move;
     }
 }

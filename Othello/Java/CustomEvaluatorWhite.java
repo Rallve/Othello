@@ -13,13 +13,12 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
 
     @Override
     public int evaluate(OthelloPosition position) {
-        int mobilityScore = 0;
-        //int cornerScore = 0;
-        int stabilityScore = 0;
-        int tileDifference = 0;
-        int positionalScore = 0;
+        int mobilityScore;
+        int stabilityScore;
+        int tileDifference;
+        int positionalScore;
 
-        positionalScore = calcPositionscore(position);
+        positionalScore = calcPositionScore(position);
         mobilityScore = calcMobility(position);
         tileDifference = calcTileDifference(position);
         stabilityScore = calcStability(position);
@@ -28,7 +27,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
     }
 
     // Calculates scores for black and white based on fixed positional values
-    public int calcPositionscore(OthelloPosition pos) {
+    public int calcPositionScore(OthelloPosition pos) {
         int score = 0;
         for (int i = 1; i <= OthelloPosition.BOARD_SIZE; i++) {
             for (int j = 1; j <= OthelloPosition.BOARD_SIZE; j++) {
@@ -39,7 +38,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
             }
         }
-        return score; // Positive score is good for white, negative for black
+        return score;
     }
 
     // Calculates the nr of moves each player has and returns the difference
@@ -59,21 +58,19 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
             return 0;
         }
 
-        return 100 * (whiteMoves - blackMoves) / total; // Positive score is good for white, negative for black
-        //return 100 * (blackMoves - whiteMoves) / total; // Positive score is good for white, negative for black
+        return 100 * (whiteMoves - blackMoves) / total;
     }
 
     // Calculates the difference in number of tiles on the board as a % of total tiles placed
     public int calcTileDifference(OthelloPosition pos) {
-        OthelloPosition position = (OthelloPosition) pos;
         int blackSquares = 0;
         int whiteSquares = 0;
         for (int i = 1; i <= OthelloPosition.BOARD_SIZE; i++) {
             for (int j = 1; j <= OthelloPosition.BOARD_SIZE; j++) {
-                if (position.board[i][j] == 'W') {
+                if (pos.board[i][j] == 'W') {
                     whiteSquares++;
                 }
-                if (position.board[i][j] == 'B') {
+                if (pos.board[i][j] == 'B') {
                     blackSquares++;
                 }
             }
@@ -84,8 +81,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
             return 0;
         }
 
-        return 100 * (whiteSquares - blackSquares)/ total; // Positive score is good for white, negative for black
-        //return 100 * (blackSquares - whiteSquares) / total; // Positive score is good for white, negative for black
+        return 100 * (whiteSquares - blackSquares)/ total;
     }
 
     public int calcStability(OthelloPosition pos) {
@@ -121,7 +117,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
                 if (cornerOwner == 'W') {
                     whiteStable++;
-                } else if (cornerOwner == 'B') {
+                } else {
                     blackStable++;
                 }
             }
@@ -133,7 +129,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
                 if (cornerOwner == 'W') {
                     whiteStable++;
-                } else if (cornerOwner == 'B') {
+                } else {
                     blackStable++;
                 }
             }
@@ -141,7 +137,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
             // Remove corner tile that we counted twice
             if (cornerOwner == 'W') {
                 whiteStable--;
-            } else if (cornerOwner == 'B') {
+            } else {
                 blackStable--;
             }
         }
@@ -160,7 +156,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
                 if (cornerOwner == 'W') {
                     whiteStable++;
-                } else if (cornerOwner == 'B') {
+                } else {
                     blackStable++;
                 }
             }
@@ -172,7 +168,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
                 if (cornerOwner == 'W') {
                     whiteStable++;
-                } else if (cornerOwner == 'B') {
+                } else {
                     blackStable++;
                 }
             }
@@ -180,7 +176,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
             // Remove corner tile that we counted twice
             if (cornerOwner == 'W') {
                 whiteStable--;
-            } else if (cornerOwner == 'B') {
+            } else {
                 blackStable--;
             }
         }
@@ -199,7 +195,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
                 if (cornerOwner == 'W') {
                     whiteStable++;
-                } else if (cornerOwner == 'B') {
+                } else {
                     blackStable++;
                 }
             }
@@ -211,7 +207,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
                 if (cornerOwner == 'W') {
                     whiteStable++;
-                } else if (cornerOwner == 'B') {
+                } else {
                     blackStable++;
                 }
             }
@@ -219,7 +215,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
             // Remove corner tile that we counted twice
             if (cornerOwner == 'W') {
                 whiteStable--;
-            } else if (cornerOwner == 'B') {
+            } else {
                 blackStable--;
             }
         }
@@ -238,7 +234,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
                 if (cornerOwner == 'W') {
                     whiteStable++;
-                } else if (cornerOwner == 'B') {
+                } else {
                     blackStable++;
                 }
             }
@@ -250,7 +246,7 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
                 }
                 if (cornerOwner == 'W') {
                     whiteStable++;
-                } else if (cornerOwner == 'B') {
+                } else {
                     blackStable++;
                 }
             }
@@ -258,12 +254,11 @@ public class CustomEvaluatorWhite implements OthelloEvaluator {
             // Remove corner tile that we counted twice
             if (cornerOwner == 'W') {
                 whiteStable--;
-            } else if (cornerOwner == 'B') {
+            } else {
                 blackStable--;
             }
         }
 
         return whiteStable - blackStable;
-        //return blackStable - whiteStable;
     }
 }

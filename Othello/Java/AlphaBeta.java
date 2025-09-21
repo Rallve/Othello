@@ -20,6 +20,8 @@ public class AlphaBeta implements OthelloAlgorithm {
 	private long startTime;
 	private int nodes = 0;
 	private boolean abort = false;
+	private static final int INF = 999999;
+	private static final int NEG_INF = -999999;
 
 	public AlphaBeta() {
 		evaluator = new CountingEvaluator();
@@ -50,28 +52,22 @@ public class AlphaBeta implements OthelloAlgorithm {
 		abort = false;
 	}
 
-	// It is necessary to return the highest currentSearchDepth to Othello if I want to cancel the algo early.
 	public OthelloAction evaluate(OthelloPosition pos) {
-		// TODO: implement the alpha-beta algorithm
-		maxValue(pos, -9999, 9999, 0);
+		maxValue(pos, NEG_INF, INF, 0);
 
 		if (abort) {
 			return null;
 		} else {
-			System.out.println("Search depth: " + searchDepth);
-			System.out.println("Value in bestMove: " + bestMove.getValue() + "\n");
 			return bestMove;
 		}
 	}
 
-	/*
-	Tries to find the *highest minimum* value of its child moves. In other words, only the highest
-	value is kept after calling minValue() on all its child moves.
-
-	If the currently highest value is higher than the value of an earlier sibling node (and thus
-	also the current value of the parent node), then the rest of the child moves are discarded, since
-	the parent only wants the lowest value of its children.
-	*/
+	/**
+	 * Given an <code>OthelloPosition</code>, returns the max value of its
+	 * children and updates the best move. If no children are found or the
+	 * depth limit is reached, the value of the <code>OthelloPosition</code>
+	 * is evaluated and returned instead.
+	 */
 	private int maxValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
 		LinkedList<OthelloAction> moves = pos.getMoves();
 
@@ -82,13 +78,8 @@ public class AlphaBeta implements OthelloAlgorithm {
 			return evaluator.evaluate(pos);
 		}
 
-		int value = -9999; // Use a global constant instead
+		int value = NEG_INF;
 		OthelloAction bestMove = null;
-
-		ArrayList<Integer> values = null;
-		if (currentSearchDepth == 0) {
-			values = new ArrayList<>();
-		}
 
 		for (OthelloAction move : moves) {
 			try {
@@ -100,11 +91,6 @@ public class AlphaBeta implements OthelloAlgorithm {
 					value = childValue;
 				}
 
-				// Debugging
-				if (currentSearchDepth == 0) {
-					values.add(childValue);
-				}
-
 				a = max(a, value);
 				if (a >= b) {
 					break;
@@ -114,15 +100,16 @@ public class AlphaBeta implements OthelloAlgorithm {
 			}
 		}
 
-		if (currentSearchDepth == 0) {
-			System.out.println(values);
-		}
-        assert bestMove != null;
-        bestMove.setValue(value);
 		this.bestMove = bestMove;
 		return value;
 	}
 
+	/**
+	 * Given an <code>OthelloPosition</code>, returns the minimum value of its
+	 * children and updates the best move. If no children are found or the
+	 * depth limit is reached, the value of the <code>OthelloPosition</code>
+	 * is evaluated and returned instead.
+	 */
 	private int minValue(OthelloPosition pos, int a, int b, int currentSearchDepth) {
 		LinkedList<OthelloAction> moves = pos.getMoves();
 
@@ -133,7 +120,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 			return evaluator.evaluate(pos);
 		}
 
-		int value = 9999;
+		int value = INF;
 		OthelloAction bestMove = null;
 
 		for (OthelloAction move : moves) {
@@ -154,12 +141,15 @@ public class AlphaBeta implements OthelloAlgorithm {
 				System.err.println("Illegal move!");
 			}
 		}
-		assert bestMove != null;
-		bestMove.setValue(value);
+
 		this.bestMove = bestMove;
 		return value;
 	}
 
+	/**
+	 * Checks the time in comparison to the time limit once every 1024 nodes (to
+	 * preserve performance). Sets abort to true if the time limit has been reached.
+	 */
 	private void timeCheck() {
 		nodes++;
 		if (nodes == NODE_INTERVAL) {

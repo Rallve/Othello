@@ -1,5 +1,3 @@
-import java.util.Scanner;
-
 public class Othello {
     /**
      * Main entry point for the Othello game search.
@@ -41,48 +39,25 @@ public class Othello {
         };
 
 		pos = new OthelloPosition(posString);
-		pos.illustrate(); //Only for debugging. The test script has its own print method
 
-		algorithm = new AlphaBeta(new CustomEvaluatorWhite());
+        if (posString.startsWith("W")) {
+            algorithm = new AlphaBeta(new CustomEvaluatorWhite());
+        } else {
+            algorithm = new AlphaBeta(new CustomEvaluatorBlack());
+        }
+
 		IterativeDeepeningSearch ids = new IterativeDeepeningSearch(algorithm, maxTimeNano);
 
-		Scanner scanner = new Scanner(System.in);
-
-        /*
 		OthelloAction move = ids.findBestMove(pos);
+        if (move == null) {
+            move = new OthelloAction(-1, -1, true);
+        }
+
 		try {
-			move.print();
-			pos.makeMove(move);
+            move.print();
+            pos.makeMove(move);
 		} catch (IllegalMoveException e) {
 			System.err.println("Illegal move!");
 		}
-        */
-
-
-		while (true) {
-			OthelloAction move;
-			System.out.println((pos.toMove() ? "White" : "Black") + " move:");
-			if (pos.toMove()) {
-				move = ids.findBestMove(pos);
-				//System.out.println("IDS finished in " + ((System.nanoTime() - startTime) / 1000000) + " ms at depth " + (depth - 1) + ". (Max: " + (maxTimeNano / 1000000) + " ms.)");
-			} else {
-				System.out.println("Enter your move: ");
-				String userInput = scanner.nextLine();
-				move = new OthelloAction(userInput);
-			}
-
-			try {
-				move.print();
-				pos = pos.makeMove(move);
-				pos.illustrate();
-
-				if (pos.isGameOver()) {
-					break;
-				}
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-		}
-
     }
 }

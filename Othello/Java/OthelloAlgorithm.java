@@ -27,5 +27,6 @@ public interface OthelloAlgorithm {
 	/** Sets the maximum search depth of the algorithm. */
 	public void setSearchDepth(int depth);
 
+	/** Sets the time limit and start time of the algorithm. */
 	public void setTimeLimit(long timeLimit, long startTime);
 }
