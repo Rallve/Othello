@@ -133,17 +133,15 @@ public class OthelloPosition {
     }
 
     public int spacesLeft() {
-        int blackSquares = 0;
-        int whiteSquares = 0;
+        int emptySquares = 0;
         for (int i = 1; i <= OthelloPosition.BOARD_SIZE; i++) {
             for (int j = 1; j <= OthelloPosition.BOARD_SIZE; j++) {
-                if (board[i][j] == 'W')
-                    whiteSquares++;
-                if (board[i][j] == 'B')
-                    blackSquares++;
+                if (board[i][j] == 'E') {
+                    emptySquares++;
+                }
             }
         }
-        return board.length * board.length - (blackSquares + whiteSquares);
+        return emptySquares;
     }
 
     /**
