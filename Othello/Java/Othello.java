@@ -36,17 +36,28 @@ public class Othello {
             }
             default -> {
                 posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
-                yield 5_000_000_000L;
+                yield 2_000_000_000L;
             }
         };
 
 		pos = new OthelloPosition(posString);
 		pos.illustrate(); //Only for debugging. The test script has its own print method
 
-		algorithm = new AlphaBeta(new CountingEvaluator());
+		algorithm = new AlphaBeta(new CustomEvaluatorWhite());
 		IterativeDeepeningSearch ids = new IterativeDeepeningSearch(algorithm, maxTimeNano);
 
 		Scanner scanner = new Scanner(System.in);
+
+        /*
+		OthelloAction move = ids.findBestMove(pos);
+		try {
+			move.print();
+			pos.makeMove(move);
+		} catch (IllegalMoveException e) {
+			System.err.println("Illegal move!");
+		}
+        */
+
 
 		while (true) {
 			OthelloAction move;
@@ -72,5 +83,6 @@ public class Othello {
 				e.printStackTrace();
 			}
 		}
+
     }
 }
