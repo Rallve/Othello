@@ -411,14 +411,14 @@ public class OthelloPosition {
         OthelloPosition clonedPosition = this.clone();
 
         // Passing move
-        if (action.pass) {
+        if (action.isPassMove()) {
             clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
             nrOfPasses++;
             return clonedPosition;
         }
 
-        int row = action.row;
-        int column = action.column;
+        int row = action.getRow();
+        int column = action.getColumn();
 
         char player;
         if (clonedPosition.maxPlayer) {
