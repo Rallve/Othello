@@ -54,6 +54,8 @@ public class AlphaBeta implements OthelloAlgorithm {
 
 	public OthelloAction evaluate(OthelloPosition pos) {
 		maxValue(pos, NEG_INF, INF, 0);
+
+		// Debugging
 		//System.out.println("search depth: " + searchDepth + ", nodes: " + nodes);
 
 		if (abort) {
