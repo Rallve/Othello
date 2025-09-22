@@ -1,5 +1,4 @@
 
-
 public class Othello {
 
     /**
@@ -27,20 +26,6 @@ public class Othello {
         OthelloPosition pos;
         OthelloAlgorithm custom;
 
-        /* maxTimeNano = switch (args.length) {
-        case 1 -> {
-        posString = args[0];
-        yield 5_000_000_000L;
-        }
-        case 2 -> {
-        posString = args[0];
-        yield Long.parseLong(args[1]) * 1_000_000_000L;
-        }
-        default -> {
-        posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
-        yield 1000_000_000L;
-        }
-        }; */
         posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
         maxTimeNano = 1_000_000_000L;
         switch (args.length) {
@@ -75,11 +60,6 @@ public class Othello {
             custom = new AlphaBeta(new CustomEvaluatorBlack());
         }
 
-        /* for (String arg : args) {
-            System.out.println("arg: " + arg);
-        } */
-        // System.out.println("Pos string: " + posString);
-        // System.out.println("To start: " + posString.charAt(0));
         algorithm = new AlphaBeta(new CountingEvaluator());
         IterativeDeepeningSearch ids = new IterativeDeepeningSearch(algorithm, maxTimeNano);
         IterativeDeepeningSearch customIds = new IterativeDeepeningSearch(custom, maxTimeNano);
@@ -91,13 +71,17 @@ public class Othello {
     }
 
     private static void runRealProgram(OthelloPosition pos, IterativeDeepeningSearch ids) {
-        OthelloAction move;
-        move = ids.findBestMove(pos);
+        OthelloAction move = ids.findBestMove(pos);
+
+        if (move == null) {
+            move = new OthelloAction(-1, -1, true);
+        }
+
         try {
             move.print();
-            pos = pos.makeMove(move);
-        } catch (Exception e) {
-            e.printStackTrace();
+            pos.makeMove(move);
+        } catch (IllegalMoveException e) {
+            System.err.println("Illegal move!");
         }
     }
 
@@ -110,21 +94,21 @@ public class Othello {
             // white
             if (pos.toMove()) {
                 move = ids.findBestMove(pos);
-
-                //System.out.println("IDS finished in " + ((System.nanoTime() - startTime) / 1000000) + " ms at depth " + (depth - 1) + ". (Max: " + (maxTimeNano / 1000000) + " ms.)");
-                //lack
+                //black
             } else {
-                /* System.out.println("Enter your move: ");
-				String userInput = scanner.nextLine();
-				move = new OthelloAction(userInput); */
                 move = ids.findBestMove(pos);
             }
 
-		try {
-            move.print();
-            pos.makeMove(move);
-		} catch (IllegalMoveException e) {
-			System.err.println("Illegal move!");
-		}
+            if (move == null) {
+                move = new OthelloAction(-1, -1, true);
+            }
+            
+            try {
+                move.print();
+                pos.makeMove(move);
+            } catch (IllegalMoveException e) {
+                System.err.println("Illegal move!");
+            }
+        }
     }
 }
