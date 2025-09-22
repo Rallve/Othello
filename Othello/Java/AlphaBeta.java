@@ -1,7 +1,6 @@
 
 import static java.lang.Math.max;
 import static java.lang.Math.min;
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
@@ -55,6 +54,7 @@ public class AlphaBeta implements OthelloAlgorithm {
 
 	public OthelloAction evaluate(OthelloPosition pos) {
 		maxValue(pos, NEG_INF, INF, 0);
+		//System.out.println("search depth: " + searchDepth + ", nodes: " + nodes);
 
 		if (abort) {
 			return null;

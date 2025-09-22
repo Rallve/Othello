@@ -408,7 +408,6 @@ public class OthelloPosition {
      * move next.
      */
     public OthelloPosition makeMove(OthelloAction action) throws IllegalMoveException {
-        //Testing new branch
         OthelloPosition clonedPosition = this.clone();
 
         // Passing move

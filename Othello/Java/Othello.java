@@ -18,13 +18,14 @@ public class Othello {
      *
      *
      * Author: Henrik Björklund
+     * Edited by c17sal/dv23lgn
      */
     public static void main(String[] args) {
         String posString;
         long maxTimeNano;
-        OthelloAlgorithm algorithm;
+        OthelloAlgorithm countingAlgorithm;
         OthelloPosition pos;
-        OthelloAlgorithm custom;
+        OthelloAlgorithm customAlgorithm;
 
         posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
         maxTimeNano = 1_000_000_000L;
@@ -32,11 +33,13 @@ public class Othello {
             case 0:
                 System.err.println("0 args given");
                 System.err.println("Usage: java Othello position_string time_limit_seconds");
-                System.exit(1);
+                //System.exit(1);
+                break;
             case 1:
                 System.err.println("Only one argument given.");
                 System.err.println("Usage: java Othello position_string time_limit_seconds");
-                System.exit(1);
+                //System.exit(1);
+                break;
             case 2:
                 posString = args[0];
                 maxTimeNano = Long.parseLong(args[1]) * 1_000_000_000L;
@@ -52,24 +55,27 @@ public class Othello {
         }
 
         pos = new OthelloPosition(posString);
-        // pos.illustrate(); //Only for debugging. The test script has its own print method
 
         if (posString.charAt(0) == 'W') {
-            custom = new AlphaBeta(new CustomEvaluatorWhite());
+            customAlgorithm = new AlphaBeta(new CustomEvaluatorWhite());
         } else {
-            custom = new AlphaBeta(new CustomEvaluatorBlack());
+            customAlgorithm = new AlphaBeta(new CustomEvaluatorBlack());
         }
 
-        algorithm = new AlphaBeta(new CountingEvaluator());
-        IterativeDeepeningSearch ids = new IterativeDeepeningSearch(algorithm, maxTimeNano);
-        IterativeDeepeningSearch customIds = new IterativeDeepeningSearch(custom, maxTimeNano);
+        countingAlgorithm = new AlphaBeta(new CountingEvaluator());
+        //IterativeDeepeningSearch ids = new IterativeDeepeningSearch(countingAlgorithm, maxTimeNano);
+        IterativeDeepeningSearch ids = new IterativeDeepeningSearch(customAlgorithm, maxTimeNano);
 
-        // Scanner scanner = new Scanner(System.in);
-        // testProgram(pos, ids, customIds);
-        runRealProgram(pos, customIds);
+        //testProgram(pos, ids);
+        runRealProgram(pos, ids);
 
     }
 
+    /**
+     * Makes a the best move found and prints it. For use with the othello script. 
+     * @param pos
+     * @param ids
+     */
     private static void runRealProgram(OthelloPosition pos, IterativeDeepeningSearch ids) {
         OthelloAction move = ids.findBestMove(pos);
 
@@ -85,6 +91,11 @@ public class Othello {
         }
     }
 
+    /**
+     * Only for internal testing when running 2 algorithms against each other.
+     * @param pos
+     * @param ids
+     */
     private static void testProgram(OthelloPosition pos, IterativeDeepeningSearch ids) {
         int i = 0;
         while (i < 62) {
@@ -105,7 +116,8 @@ public class Othello {
             
             try {
                 move.print();
-                pos.makeMove(move);
+                pos = pos.makeMove(move);
+                pos.illustrate();
             } catch (IllegalMoveException e) {
                 System.err.println("Illegal move!");
             }
