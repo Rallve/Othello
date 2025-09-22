@@ -23,7 +23,6 @@ public class Othello {
     public static void main(String[] args) {
         String posString;
         long maxTimeNano;
-        OthelloAlgorithm countingAlgorithm;
         OthelloPosition pos;
         OthelloAlgorithm customAlgorithm;
 
@@ -33,12 +32,10 @@ public class Othello {
             case 0:
                 System.err.println("0 args given");
                 System.err.println("Usage: java Othello position_string time_limit_seconds");
-                //System.exit(1);
                 break;
             case 1:
                 System.err.println("Only one argument given.");
                 System.err.println("Usage: java Othello position_string time_limit_seconds");
-                //System.exit(1);
                 break;
             case 2:
                 posString = args[0];
@@ -61,22 +58,8 @@ public class Othello {
         } else {
             customAlgorithm = new AlphaBeta(new CustomEvaluatorBlack());
         }
-
-        countingAlgorithm = new AlphaBeta(new CountingEvaluator());
-        //IterativeDeepeningSearch ids = new IterativeDeepeningSearch(countingAlgorithm, maxTimeNano);
         IterativeDeepeningSearch ids = new IterativeDeepeningSearch(customAlgorithm, maxTimeNano);
 
-        //testProgram(pos, ids);
-        runRealProgram(pos, ids);
-
-    }
-
-    /**
-     * Makes a the best move found and prints it. For use with the othello script. 
-     * @param pos
-     * @param ids
-     */
-    private static void runRealProgram(OthelloPosition pos, IterativeDeepeningSearch ids) {
         OthelloAction move = ids.findBestMove(pos);
 
         if (move == null) {
@@ -88,39 +71,6 @@ public class Othello {
             pos.makeMove(move);
         } catch (IllegalMoveException e) {
             System.err.println("Illegal move!");
-        }
-    }
-
-    /**
-     * Only for internal testing when running 2 algorithms against each other.
-     * @param pos
-     * @param ids
-     */
-    private static void testProgram(OthelloPosition pos, IterativeDeepeningSearch ids) {
-        int i = 0;
-        while (i < 62) {
-            i++;
-            OthelloAction move;
-            System.out.println((pos.toMove() ? "White" : "Black") + " move:");
-            // white
-            if (pos.toMove()) {
-                move = ids.findBestMove(pos);
-                //black
-            } else {
-                move = ids.findBestMove(pos);
-            }
-
-            if (move == null) {
-                move = new OthelloAction(-1, -1, true);
-            }
-            
-            try {
-                move.print();
-                pos = pos.makeMove(move);
-                pos.illustrate();
-            } catch (IllegalMoveException e) {
-                System.err.println("Illegal move!");
-            }
         }
     }
 }
