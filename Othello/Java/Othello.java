@@ -26,6 +26,7 @@ public class Othello {
         OthelloPosition pos;
         OthelloAlgorithm customAlgorithm;
 
+        // Defaults 
         posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
         maxTimeNano = 1_000_000_000L;
         switch (args.length) {
