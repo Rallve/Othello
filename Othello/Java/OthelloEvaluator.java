@@ -11,7 +11,7 @@
 
 public interface OthelloEvaluator {
 
-	/** Reterns an integer, representing a heuristic evaluation of the postion. */
+	/** Returns an integer, representing a heuristic evaluation of the position. */
 	public int evaluate(OthelloPosition position);
 
 }

@@ -1,4 +1,5 @@
 
+
 public class Othello {
 
     /**
@@ -119,17 +120,11 @@ public class Othello {
                 move = ids.findBestMove(pos);
             }
 
-            try {
-                move.print();
-                pos = pos.makeMove(move);
-                pos.illustrate();
-
-                if (pos.isGameOver()) {
-                    break;
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
+		try {
+            move.print();
+            pos.makeMove(move);
+		} catch (IllegalMoveException e) {
+			System.err.println("Illegal move!");
+		}
     }
 }

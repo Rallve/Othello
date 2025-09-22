@@ -34,8 +34,6 @@ public class OthelloPosition {
      */
     protected char[][] board;
 
-    //private List<String> directions = new ArrayList<String>();
-
     /**
      * Creates a new position and sets all squares to empty.
      */
@@ -76,9 +74,6 @@ public class OthelloPosition {
                 int column = ((i - 1) % 8) + 1;
                 int row = (i - 1) / 8 + 1;
                 board[row][column] = c;
-                /* board[4][3] = 'W';
-                board[3][3] = 'B'; */
-                //board[3][5] = 'B';
             }
         }
 
@@ -127,22 +122,16 @@ public class OthelloPosition {
         return moves;
     }
 
-    public boolean isGameOver() {
-        return nrOfPasses == 2;
-    }
-
     public int spacesLeft() {
-        int blackSquares = 0;
-        int whiteSquares = 0;
+        int emptySquares = 0;
         for (int i = 1; i <= OthelloPosition.BOARD_SIZE; i++) {
             for (int j = 1; j <= OthelloPosition.BOARD_SIZE; j++) {
-                if (board[i][j] == 'W')
-                    whiteSquares++;
-                if (board[i][j] == 'B')
-                    blackSquares++;
+                if (board[i][j] == 'E') {
+                    emptySquares++;
+                }
             }
         }
-        return board.length * board.length - (blackSquares + whiteSquares);
+        return emptySquares;
     }
 
     /**
@@ -151,35 +140,27 @@ public class OthelloPosition {
      */
     private boolean isMove(int row, int column) {
         if (checkNorth(row, column)) {
-            //directions.add("N");
             return true;
         }
         if (checkNorthEast(row, column)) {
-            //directions.add("NE");
             return true;
         }
         if (checkEast(row, column)) {
-            //directions.add("E");
             return true;
         }
         if (checkSouthEast(row, column)) {
-            //directions.add("SE");
             return true;
         }
         if (checkSouth(row, column)) {
-            //  directions.add("S");
             return true;
         }
         if (checkSouthWest(row, column)) {
-            //directions.add("SW");
             return true;
         }
         if (checkWest(row, column)) {
-            //directions.add("W");
             return true;
         }
         if (checkNorthWest(row, column)) {
-            //directions.add("NW");
             return true;
         }
 
@@ -366,10 +347,7 @@ public class OthelloPosition {
         if (!isFree(row, column)) {
             return false;
         }
-        if (hasNeighbor(row, column)) {
-            return true;
-        }
-        return false;
+        return hasNeighbor(row, column);
     }
 
     /**
@@ -430,10 +408,6 @@ public class OthelloPosition {
      * move next.
      */
     public OthelloPosition makeMove(OthelloAction action) throws IllegalMoveException {
-        /*
-         * TODO: write the code for this method and whatever helper functions it needs.
-         */
-
         //Testing new branch
         OthelloPosition clonedPosition = this.clone();
 
@@ -454,8 +428,6 @@ public class OthelloPosition {
             player = 'B';
         }
 
-        //directions.clear();
-
         // Putting the move on the board
         if (isCandidate(row, column) && isMove(row, column)) {
             // If isMove is true here we have to flip the tiles
@@ -463,11 +435,11 @@ public class OthelloPosition {
             List<String> directions = computeDirections(row, column);
             clonedPosition.checkDirectionsToFlip(row, column, directions);
         } else {
-            System.out.println("Illegal move: " + action);
+            System.err.println("Illegal move: " + action);
             throw new IllegalMoveException(action);
         }
 
-        // Change what player has the move
+        // Change which player has the move
         clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
         nrOfPasses = 0;
         return clonedPosition;
