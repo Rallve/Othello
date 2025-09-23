@@ -1,12 +1,12 @@
+
 import static java.lang.Math.max;
 import static java.lang.Math.min;
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
- * This is where you implement the alpha-beta algorithm.
- * See <code>OthelloAlgorithm</code> for details
- * 
+ * This is where you implement the alpha-beta algorithm. See
+ * <code>OthelloAlgorithm</code> for details
+ *
  * @author Henrik Bj&ouml;rklund
  *
  */
@@ -23,37 +23,40 @@ public class AlphaBeta implements OthelloAlgorithm {
 	private static final int INF = 999999;
 	private static final int NEG_INF = -999999;
 
-	public AlphaBeta() {
-		evaluator = new CountingEvaluator();
-		searchDepth = DefaultDepth;
-	}
+    public AlphaBeta() {
+        evaluator = new CountingEvaluator();
+        searchDepth = DefaultDepth;
+    }
 
-	public AlphaBeta(OthelloEvaluator eval) {
-		evaluator = eval;		
-		searchDepth = DefaultDepth;
-	}
+    public AlphaBeta(OthelloEvaluator eval) {
+        evaluator = eval;
+        searchDepth = DefaultDepth;
+    }
 
-	public AlphaBeta(OthelloEvaluator eval, int depth) {
-		evaluator = eval;
-		searchDepth = depth;
-	}
+    public AlphaBeta(OthelloEvaluator eval, int depth) {
+        evaluator = eval;
+        searchDepth = depth;
+    }
 
-	public void setEvaluator(OthelloEvaluator eval) {
-		evaluator = eval;
-	}
+    public void setEvaluator(OthelloEvaluator eval) {
+        evaluator = eval;
+    }
 
-	public void setSearchDepth(int depth) {
-		searchDepth = depth;
-	}
+    public void setSearchDepth(int depth) {
+        searchDepth = depth;
+    }
 
-	public void setTimeLimit(long timeLimit, long startTime) {
-		this.timeLimit = timeLimit;
-		this.startTime = startTime;
-		abort = false;
-	}
+    public void setTimeLimit(long timeLimit, long startTime) {
+        this.timeLimit = timeLimit;
+        this.startTime = startTime;
+        abort = false;
+    }
 
 	public OthelloAction evaluate(OthelloPosition pos) {
 		maxValue(pos, NEG_INF, INF, 0);
+
+		// Debugging
+		//System.out.println("search depth: " + searchDepth + ", nodes: " + nodes);
 
 		if (abort) {
 			return null;
@@ -81,9 +84,10 @@ public class AlphaBeta implements OthelloAlgorithm {
 		int value = NEG_INF;
 		OthelloAction bestMove = null;
 
-		for (OthelloAction move : moves) {
-			try {
-				OthelloPosition newPos = pos.makeMove(move);
+        for (OthelloAction move : moves) {
+            try {
+                OthelloPosition newPos = pos.makeMove(move);
+                //newPos.illustrate(); // Debugging
 
 				int childValue = minValue(newPos, a, b, currentSearchDepth + 1);
 				if (childValue > value) {
@@ -91,14 +95,14 @@ public class AlphaBeta implements OthelloAlgorithm {
 					value = childValue;
 				}
 
-				a = max(a, value);
-				if (a >= b) {
-					break;
-				}
-			} catch (IllegalMoveException e) {
-				System.err.println("Illegal move!");
-			}
-		}
+                a = max(a, value);
+                if (a >= b) {
+                    break;
+                }
+            } catch (IllegalMoveException e) {
+                System.err.println("Illegal move!");
+            }
+        }
 
 		this.bestMove = bestMove;
 		return value;
@@ -123,15 +127,16 @@ public class AlphaBeta implements OthelloAlgorithm {
 		int value = INF;
 		OthelloAction bestMove = null;
 
-		for (OthelloAction move : moves) {
-			try {
-				OthelloPosition newPos = pos.makeMove(move);
+        for (OthelloAction move : moves) {
+            try {
+                OthelloPosition newPos = pos.makeMove(move);
+                //newPos.illustrate(); // Debugging
 
-				int childValue = maxValue(newPos, a, b, currentSearchDepth + 1);
-				if (childValue < value) {
-					bestMove = move;
-					value = childValue;
-				}
+                int childValue = maxValue(newPos, a, b, currentSearchDepth + 1);
+                if (childValue < value) {
+                    bestMove = move;
+                    value = childValue;
+                }
 
 				b = min(b, value);
 				if (a >= b) {
@@ -160,4 +165,3 @@ public class AlphaBeta implements OthelloAlgorithm {
 		}
 	}
 }
-

@@ -1,17 +1,27 @@
 
+/**
+ * Custom evaluator (heuristic) for othello based on 4 properties: mobility, stability, tile difference and positional score.
+ * This evaluator is used when the player plays as black.
+ */
 public class CustomEvaluatorBlack implements OthelloEvaluator {
 
     final int[][] scoreBoard = {
-            {20, -3, 11, 8, 8, 11, -3, 20},
-            {-3, -7, -4, 1, 1, -4, -7, -3},
-            {11, -4, 2, 2, 2, 2, -4, 11},
-            {8, 1, 2, -3, -3, 2, 1, 8},
-            {8, 1, 2, -3, -3, 2, 1, 8},
-            {11, -4, 2, 2, 2, 2, -4, 11},
-            {-3, -7, -4, 1, 1, -4, -7, -3},
-            {20, -3, 11, 8, 8, 11, -3, 20}
+        {20, -3, 11, 8, 8, 11, -3, 20},
+        {-3, -7, -4, 1, 1, -4, -7, -3},
+        {11, -4, 2, 2, 2, 2, -4, 11},
+        {8, 1, 2, -3, -3, 2, 1, 8},
+        {8, 1, 2, -3, -3, 2, 1, 8},
+        {11, -4, 2, 2, 2, 2, -4, 11},
+        {-3, -7, -4, 1, 1, -4, -7, -3},
+        {20, -3, 11, 8, 8, 11, -3, 20}
     };
 
+    /**
+     * Evaluates the position based on 4 properties: mobility, stability, tile
+     * difference and positional score.
+     *
+     * @param position
+     */
     @Override
     public int evaluate(OthelloPosition position) {
         int mobilityScore;
@@ -27,7 +37,13 @@ public class CustomEvaluatorBlack implements OthelloEvaluator {
         return mobilityScore + stabilityScore + tileDifference + positionalScore;
     }
 
-    // Calculates scores for black and white based on fixed positional values
+    /**
+     * Scans the board and calculates a score based on fixed positional values
+     * for each tile.
+     *
+     * @param pos
+     * @return
+     */
     public int calcPositionScore(OthelloPosition pos) {
         int score = 0;
         for (int i = 1; i <= OthelloPosition.BOARD_SIZE; i++) {
@@ -42,7 +58,13 @@ public class CustomEvaluatorBlack implements OthelloEvaluator {
         return score;
     }
 
-    // Calculates the nr of moves each player has and returns the difference
+    /**
+     * Calculates the nr of moves each player has and returns the difference.
+     * *100 and /total is used to normalize the value and get a %
+     *
+     * @param pos
+     * @return
+     */
     public int calcMobility(OthelloPosition pos) {
 
         String s = pos.toString();
@@ -61,7 +83,13 @@ public class CustomEvaluatorBlack implements OthelloEvaluator {
         return 100 * (blackMoves - whiteMoves) / total;
     }
 
-    // Calculates the difference in number of tiles on the board as a % of total tiles placed
+    /**
+     * Calculates the tile difference between white and black. *100 and /total
+     * is used to normalize the value and get a %
+     *
+     * @param pos
+     * @return
+     */
     public int calcTileDifference(OthelloPosition pos) {
         int blackSquares = 0;
         int whiteSquares = 0;
@@ -84,6 +112,13 @@ public class CustomEvaluatorBlack implements OthelloEvaluator {
         return 100 * (blackSquares - whiteSquares) / total;
     }
 
+    /**
+     * Calculates the stability of the player by checking how many tiles
+     * adjacent to the corners the player has.
+     *
+     * @param pos
+     * @return
+     */
     public int calcStability(OthelloPosition pos) {
         int score = 0;
         score += checkCorner(1, 1, "top-left", pos);
@@ -94,7 +129,16 @@ public class CustomEvaluatorBlack implements OthelloEvaluator {
         return score;
     }
 
-    //Helper function to stability
+    /**
+     * Helper function to stability. Counts number of tiles adjacent to a
+     * corner.
+     *
+     * @param row
+     * @param column
+     * @param corner
+     * @param pos
+     * @return
+     */
     public int checkCorner(int row, int column, String corner, OthelloPosition pos) {
         if (pos.board[row][column] == 'E') {
             return 0;

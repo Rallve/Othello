@@ -416,21 +416,20 @@ public class OthelloPosition {
     /**
      * Returns the position resulting from making the move <code>action</code>
      * in the current position. Observe that this also changes the player to
-     * move next.
+     * move next. The method makes a move as long as it is legal and not a pass. 
      */
     public OthelloPosition makeMove(OthelloAction action) throws IllegalMoveException {
-        //Testing new branch
         OthelloPosition clonedPosition = this.clone();
 
         // Passing move
-        if (action.pass) {
+        if (action.isPassMove()) {
             clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
             nrOfPasses++;
             return clonedPosition;
         }
 
-        int row = action.row;
-        int column = action.column;
+        int row = action.getRow();
+        int column = action.getColumn();
 
         char player;
         if (clonedPosition.maxPlayer) {
@@ -439,9 +438,8 @@ public class OthelloPosition {
             player = 'B';
         }
 
-        // Putting the move on the board
+        // Play the move if it is legal
         if (isCandidate(row, column) && isMove(row, column)) {
-            // If isMove is true here we have to flip the tiles
             clonedPosition.board[row][column] = player;
             List<String> directions = computeDirections(row, column);
             clonedPosition.checkDirectionsToFlip(row, column, directions);

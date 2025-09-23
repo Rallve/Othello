@@ -1,4 +1,6 @@
+
 public class Othello {
+
     /**
      * Main entry point for the Othello game search.
      *
@@ -16,48 +18,60 @@ public class Othello {
      *
      *
      * Author: Henrik Björklund
+     * Edited by c17sal/dv23lgn
      */
     public static void main(String[] args) {
-		String posString;
-		long maxTimeNano;
-		OthelloAlgorithm algorithm;
-		OthelloPosition pos;
+        String posString;
+        long maxTimeNano;
+        OthelloPosition pos;
+        OthelloAlgorithm customAlgorithm;
 
-        maxTimeNano = switch (args.length) {
-            case 1 -> {
+        // Defaults 
+        posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
+        maxTimeNano = 1_000_000_000L;
+        switch (args.length) {
+            case 0:
+                System.err.println("0 args given");
+                System.err.println("Usage: java Othello position_string time_limit_seconds");
+                break;
+            case 1:
+                System.err.println("Only one argument given.");
+                System.err.println("Usage: java Othello position_string time_limit_seconds");
+                break;
+            case 2:
                 posString = args[0];
-                yield 5_000_000_000L;
-            }
-            case 2 -> {
-                posString = args[0];
-                yield Long.parseLong(args[1]) * 1_000_000_000L;
-            }
-            default -> {
-                posString = "WEEEEEEEEEEEEEEEEEEEEEEEEEEEOXEEEEEEXOEEEEEEEEEEEEEEEEEEEEEEEEEEE";
-                yield 2_000_000_000L;
-            }
-        };
-
-		pos = new OthelloPosition(posString);
-
-        if (posString.startsWith("W")) {
-            algorithm = new AlphaBeta(new CustomEvaluatorWhite());
-        } else {
-            algorithm = new AlphaBeta(new CustomEvaluatorBlack());
+                maxTimeNano = Long.parseLong(args[1]) * 1_000_000_000L;
+                if (posString.length() > 65) {
+                    System.err.println("Error: position string too long, got " + posString.length());
+                    System.exit(1);
+                }
+                if (posString.length() < 65) {
+                    System.err.println("Error: position string too short, got " + posString.length());
+                    System.exit(1);
+                }
+                break;
         }
 
-		IterativeDeepeningSearch ids = new IterativeDeepeningSearch(algorithm, maxTimeNano);
+        pos = new OthelloPosition(posString);
 
-		OthelloAction move = ids.findBestMove(pos);
+        if (posString.charAt(0) == 'W') {
+            customAlgorithm = new AlphaBeta(new CustomEvaluatorWhite());
+        } else {
+            customAlgorithm = new AlphaBeta(new CustomEvaluatorBlack());
+        }
+        IterativeDeepeningSearch ids = new IterativeDeepeningSearch(customAlgorithm, maxTimeNano);
+
+        OthelloAction move = ids.findBestMove(pos);
+
         if (move == null) {
             move = new OthelloAction(-1, -1, true);
         }
 
-		try {
+        try {
             move.print();
             pos.makeMove(move);
-		} catch (IllegalMoveException e) {
-			System.err.println("Illegal move!");
-		}
+        } catch (IllegalMoveException e) {
+            System.err.println("Illegal move!");
+        }
     }
 }
