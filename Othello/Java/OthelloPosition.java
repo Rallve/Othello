@@ -19,8 +19,6 @@ public class OthelloPosition {
      */
     protected boolean maxPlayer;
 
-    protected int nrOfPasses = 0;
-
     /**
      * The representation of the board. For convenience, the array actually has
      * two columns and two rows more that the actual game board. The 'middle' is
@@ -120,6 +118,10 @@ public class OthelloPosition {
         return moves;
     }
 
+    /**
+     * Checks if the current position is a terminal state (i.e. no further moves
+     * can be made by either player).
+     */
     public boolean isTerminalState() {
         LinkedList<OthelloAction> movesPlayerA = getMoves();
         if (movesPlayerA.size() == 1 && movesPlayerA.removeFirst().isPassMove()) {
@@ -133,6 +135,9 @@ public class OthelloPosition {
         return false;
     }
 
+    /**
+     * Returns the number of empty spaces left on the board.
+     */
     public int spacesLeft() {
         int emptySquares = 0;
         for (int i = 1; i <= OthelloPosition.BOARD_SIZE; i++) {
@@ -424,7 +429,6 @@ public class OthelloPosition {
         // Passing move
         if (action.isPassMove()) {
             clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
-            nrOfPasses++;
             return clonedPosition;
         }
 
@@ -450,7 +454,6 @@ public class OthelloPosition {
 
         // Change which player has the move
         clonedPosition.maxPlayer = !clonedPosition.maxPlayer;
-        nrOfPasses = 0;
         return clonedPosition;
     }
 
