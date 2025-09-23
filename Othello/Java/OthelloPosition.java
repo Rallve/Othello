@@ -427,7 +427,7 @@ public class OthelloPosition {
             player = 'B';
         }
 
-        // Play the move if it is legal and flips any tiles
+        // Play the move if it is legal
         if (isCandidate(row, column) && isMove(row, column)) {
             clonedPosition.board[row][column] = player;
             List<String> directions = computeDirections(row, column);
