@@ -99,27 +99,38 @@ public class OthelloPosition {
         boolean[][] candidates = new boolean[BOARD_SIZE][BOARD_SIZE];
         LinkedList<OthelloAction> moves = new LinkedList<>();
 
-        if (nrOfPasses != 2) {
-            for (int i = 0; i < BOARD_SIZE; i++) {
-                for (int j = 0; j < BOARD_SIZE; j++) {
-                    candidates[i][j] = isCandidate(i + 1, j + 1);
-                }
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                candidates[i][j] = isCandidate(i + 1, j + 1);
             }
-            for (int i = 0; i < BOARD_SIZE; i++) {
-                for (int j = 0; j < BOARD_SIZE; j++) {
-                    if (candidates[i][j]) {
-                        if (isMove(i + 1, j + 1)) {
-                            moves.add(new OthelloAction(i + 1, j + 1));
-                        }
+        }
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                if (candidates[i][j]) {
+                    if (isMove(i + 1, j + 1)) {
+                        moves.add(new OthelloAction(i + 1, j + 1));
                     }
                 }
             }
-            if (moves.isEmpty()) {
-                moves.add(new OthelloAction(-1, -1, true));
-            }
+        }
+        if (moves.isEmpty()) {
+            moves.add(new OthelloAction(-1, -1, true));
         }
 
         return moves;
+    }
+
+    public boolean isTerminalState() {
+        LinkedList<OthelloAction> movesPlayerA = getMoves();
+        if (movesPlayerA.size() == 1 && movesPlayerA.removeFirst().isPassMove()) {
+            maxPlayer = !maxPlayer;
+            LinkedList<OthelloAction> movesPlayerB = getMoves();
+            maxPlayer = !maxPlayer;
+
+            return movesPlayerB.size() == 1 && movesPlayerB.removeFirst().isPassMove();
+        }
+
+        return false;
     }
 
     public int spacesLeft() {
