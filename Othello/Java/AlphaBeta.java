@@ -55,9 +55,6 @@ public class AlphaBeta implements OthelloAlgorithm {
 	public OthelloAction evaluate(OthelloPosition pos) {
 		maxValue(pos, NEG_INF, INF, 0);
 
-		// Debugging
-		//System.out.println("search depth: " + searchDepth + ", nodes: " + nodes);
-
 		if (abort) {
 			return null;
 		} else {
@@ -87,7 +84,6 @@ public class AlphaBeta implements OthelloAlgorithm {
         for (OthelloAction move : moves) {
             try {
                 OthelloPosition newPos = pos.makeMove(move);
-                //newPos.illustrate(); // Debugging
 
 				int childValue = minValue(newPos, a, b, currentSearchDepth + 1);
 				if (childValue > value) {
@@ -130,7 +126,6 @@ public class AlphaBeta implements OthelloAlgorithm {
         for (OthelloAction move : moves) {
             try {
                 OthelloPosition newPos = pos.makeMove(move);
-                //newPos.illustrate(); // Debugging
 
                 int childValue = maxValue(newPos, a, b, currentSearchDepth + 1);
                 if (childValue < value) {
