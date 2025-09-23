@@ -18,7 +18,7 @@ public class CountingEvaluator implements OthelloEvaluator {
 					blackSquares++;
 			}
 		}
-		//return blackSquares - whiteSquares;
+
 		return whiteSquares - blackSquares;
 	}
 }
